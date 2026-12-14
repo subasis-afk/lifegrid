@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071326">
+  <meta name="description" content="Manage your LIFEGRID account and organisation profile.">
+  <title>LIFEGRID — Account</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/polish.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/refresh.css') }}?v=4.2.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/advanced.css') }}?v=4.2.0">
+  <script defer src="{{ url_for('static', filename='js/advanced.js') }}?v=4.2.0"></script>
+  <style>
+    body.account-page{background:#f2f6f5;color:#193846;min-height:100vh}
+    .account-wrap{width:min(1100px,calc(100% - 40px));margin:44px auto 80px}
+    .account-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:32px}
+    .account-brand{font:800 22px Manrope,sans-serif;letter-spacing:.12em;color:#102d3c;text-decoration:none}.account-brand span{color:#16998b}
+    .account-top a.back-link{color:#167d76;font-size:12px;font-weight:700;text-decoration:none}
+    .account-heading{margin-bottom:27px}.account-heading .section-kicker{color:#198e83}.account-heading h1{font:800 clamp(33px,5vw,48px) Manrope,sans-serif;letter-spacing:-.045em;margin:8px 0;color:#142f3f}.account-heading p{max-width:680px;color:#70838a;line-height:1.7;margin:0;font-size:14px}
+    .account-flashes{display:grid;gap:8px;margin:16px 0}.account-flash{padding:12px 15px;border-radius:9px;background:#e8f5ef;color:#176448;font-size:13px}.account-flash.error{background:#fff0ed;color:#963d32}
+    .account-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.account-card{padding:25px;background:#fff;border:1px solid #dce7e5;border-radius:15px;box-shadow:0 14px 36px rgba(17,54,61,.05)}.account-card h2{font:800 21px Manrope,sans-serif;margin:0 0 8px;color:#173646}.account-card>p,.account-note{font-size:12px;line-height:1.65;color:#7b8c90;margin:0 0 18px}
+    .account-form{display:grid;gap:13px}.account-form label{display:grid;gap:6px;font-size:11px;font-weight:700;color:#405963}.account-form input,.account-form select{width:100%;min-height:43px;padding:10px 12px;border:1px solid #d1dfdf;border-radius:8px;background:#fff;color:#23414c;font:500 13px 'DM Sans',sans-serif;outline:none}.account-form input:focus,.account-form select:focus{border-color:#16998b;box-shadow:0 0 0 3px rgba(22,153,139,.12)}
+    .account-form button,.account-button{border:0;border-radius:8px;background:#0d3544;color:#effaf6;padding:12px 16px;font-weight:800;font-size:12px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.account-form button:hover,.account-button:hover{background:#146b68}.account-form .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.account-org-fields[hidden]{display:none}.account-terms{font-size:10px;color:#88999b;line-height:1.55;margin:0}
+    .account-summary{display:flex;align-items:center;gap:13px;padding:17px;background:#eef6f2;border:1px solid #dcebe4;border-radius:12px;margin:19px 0}.account-avatar{width:45px;height:45px;border-radius:50%;display:grid;place-items:center;background:#d5eee4;color:#16796e;font:800 16px Manrope}.account-summary strong{display:block;font-size:14px;color:#244451}.account-summary small{display:block;margin-top:4px;font-size:11px;color:#7c9093}
+    .account-status{display:inline-block;padding:5px 8px;border-radius:999px;background:#fff2d8;color:#8e6828;font-size:9px;letter-spacing:.08em;font-weight:800;text-transform:uppercase}.account-status.personal{background:#e9f5ef;color:#237154}
+    .account-section-title{font:800 17px Manrope;color:#1d4050;margin:24px 0 12px}.account-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.account-stat{padding:13px;border:1px solid #e2eae7;border-radius:9px;background:#fbfdfc}.account-stat strong{font:800 22px Manrope;color:#16887e;display:block}.account-stat span{font-size:10px;color:#809093}
+    .submission-list{display:grid;gap:9px}.submission-row{padding:12px;border:1px solid #e2eae7;border-radius:9px;display:flex;justify-content:space-between;gap:12px;align-items:center}.submission-row strong{display:block;font-size:12px;color:#2b4a56}.submission-row small{display:block;margin-top:4px;font-size:10px;color:#829296}.submission-status{white-space:nowrap;font-size:9px;font-weight:800;text-transform:uppercase;color:#98743a}.submission-status.approved{color:#16704e}.submission-status.rejected{color:#a2483f}.account-bottom-actions{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:19px}.account-bottom-actions form{margin:0}.account-logout{border:1px solid #d8e2e1;background:#fff;color:#536d73;padding:10px 13px;border-radius:8px;font-size:11px;font-weight:700;cursor:pointer}
+    .verification-panel{border:1px solid #d7e6e4;background:linear-gradient(135deg,#f4fbf8,#fff);border-radius:15px;padding:20px;margin-top:18px}.verification-panel h3{font:800 18px Manrope,sans-serif;color:#173943;margin:0 0 8px}.verification-panel p{color:#5c7076;line-height:1.65}.verification-status{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:999px;background:#edf2f3;color:#53666c;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}.verification-status.verified{background:#e0f5e9;color:#12633f}.verification-status.pending{background:#fff3d8;color:#7b5814}.verification-status.rejected,.verification-status.needs_info{background:#fff0ec;color:#99402e}.verification-form{display:grid;gap:13px;margin-top:16px}.verification-form label{display:grid;gap:6px;color:#38525b;font-weight:700;font-size:12px}.verification-form input,.verification-form select,.verification-form textarea{width:100%;border:1px solid #cbdcdd;border-radius:9px;padding:11px 12px;background:#fff;font:inherit;color:#18343d}.verification-form textarea{min-height:88px;resize:vertical}.verification-declaration{display:flex!important;align-items:flex-start;gap:10px!important;font-size:13px;font-weight:500!important;line-height:1.5}.verification-declaration input{width:auto;margin-top:3px}.verification-history{display:grid;gap:9px;margin-top:15px}.verification-history-item{padding:11px 13px;background:#fff;border:1px solid #e0e9e9;border-radius:10px;color:#5b7077;font-size:13px;line-height:1.5}.verification-warning{padding:11px 13px;border-radius:10px;background:#fff7e7;color:#76581e;font-size:13px;line-height:1.6}.verification-note{padding:12px 14px;border-radius:10px;background:#eef5f4;color:#3e5f62;font-size:13px;line-height:1.6}.verification-form button{justify-self:start;border:0;border-radius:9px;background:#087d76;color:#fff;padding:12px 17px;font-weight:800;cursor:pointer}
+    @media(max-width:780px){.account-grid{grid-template-columns:1fr}.account-wrap{width:min(100% - 28px,700px);margin-top:27px}.account-card{padding:19px}.account-form .form-grid,.verification-form .form-grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body class="account-page">
+  <main class="account-wrap">
+    <div class="account-top"><a class="account-brand" href="/">LIFE<span>GRID</span></a><a class="back-link" href="/">← Return to website</a></div>
+    <header class="account-heading"><span class="section-kicker">LIFEGRID MEMBERSHIP</span><h1>{% if account %}Your account and profile.{% else %}Join a more connected world.{% endif %}</h1><p>Create a personal account or register an organisation profile. Accounts let you track your contributions and manage your details. Organisation registration is not the same as verification or endorsement.</p></header>
+    <div class="account-flashes">{% with messages = get_flashed_messages(with_categories=true) %}{% for category,message in messages %}<div class="account-flash {{ 'error' if category == 'error' else '' }}">{{ message }}</div>{% endfor %}{% endwith %}</div>
+
+    {% if not account %}
+      <div class="account-grid">
+        <section class="account-card">
+          <h2>Sign in</h2><p>Access your LIFEGRID profile and your submitted listings or community posts.</p>
+          <form class="account-form" method="post" action="{{ url_for('account_page') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="login">
+            <label>Email address<input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
+            <label>Password<input type="password" name="password" required maxlength="128" autocomplete="current-password" placeholder="Your password"></label>
+            <button type="submit">Sign in to LIFEGRID ↗</button>
+          </form>
+          <p class="account-note" style="margin-top:14px">Forgot-password email recovery is not enabled in this local release. Keep your password safe.</p>
+        </section>
+        <section class="account-card">
+          <h2>Create an account</h2><p>Personal accounts are for people. Organisation accounts are for NGOs, service providers and community groups.</p>
+          <form class="account-form" method="post" action="{{ url_for('account_page') }}" id="registerForm">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="register">
+            <label>Account type<select name="account_type" id="accountType"><option value="person">Personal account</option><option value="organization">Organisation account</option></select></label>
+            <label>Your full name<input name="full_name" required maxlength="100" autocomplete="name" placeholder="Full name"></label>
+            <div class="account-org-fields" id="organizationFields" hidden>
+              <label>Organisation name<input name="organization_name" id="organizationName" maxlength="140" placeholder="Registered or public organisation name"></label>
+              <label>Organisation website (optional)<input name="organization_website" type="url" maxlength="300" placeholder="https://example.org"></label>
+            </div>
+            <label>Email address<input name="email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></label>
+            <div class="form-grid">
+              <label>City (optional)<input name="city" maxlength="100" placeholder="Your city"></label>
+              <label>Country (optional)<input name="country" maxlength="100" placeholder="Your country"></label>
+            </div>
+            <div class="form-grid">
+              <label>Password<input name="password" type="password" required minlength="12" maxlength="128" autocomplete="new-password" placeholder="At least 12 characters"></label>
+              <label>Confirm password<input name="confirm_password" type="password" required minlength="12" maxlength="128" autocomplete="new-password" placeholder="Repeat password"></label>
+            </div>
+            <button type="submit">Create my account ↗</button>
+            <p class="account-terms">By creating an account, you agree not to publish private personal data or unverified emergency claims. Organisation profiles remain labelled pending until a separate review process verifies them.</p>
+          </form>
+        </section>
+      </div>
+    {% else %}
+      <section class="account-card">
+        <div class="account-summary"><div class="account-avatar">{{ account.full_name[:1]|upper }}</div><div style="flex:1"><strong>{{ account.full_name }}</strong><small>{{ account.email }}</small></div>{% if account.account_type == 'organization' %}<span class="account-status">{{ account.organization_status|replace('_',' ') }}</span>{% else %}<span class="account-status personal">Personal account</span>{% endif %}</div>
+        {% if account.account_type == 'organization' %}<p class="account-note">Organisation: <strong>{{ account.organization_name }}</strong>{% if account.organization_website %} · <a href="{{ account.organization_website }}" target="_blank" rel="noopener noreferrer">Website ↗</a>{% endif %}.</p>{% endif %}
+        <div class="account-stats"><div class="account-stat"><strong>{{ submissions.services|length }}</strong><span>Service suggestions</span></div><div class="account-stat"><strong>{{ submissions.community|length }}</strong><span>Community submissions</span></div></div>
+        <h2 class="account-section-title">Edit your profile</h2>
+        <form class="account-form" method="post" action="{{ url_for('account_page') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="update_profile">
+          <div class="form-grid"><label>Full name<input name="full_name" required maxlength="100" value="{{ account.full_name }}"></label><label>Preferred language<select name="preferred_language">{% for code,label in [('en','English'),('hi','Hindi'),('or','Odia'),('bn','Bengali'),('ta','Tamil'),('te','Telugu'),('es','Spanish'),('fr','French'),('ar','Arabic')] %}<option value="{{ code }}" {{ 'selected' if account.preferred_language == code else '' }}>{{ label }}</option>{% endfor %}</select></label><label>City<input name="city" maxlength="100" value="{{ account.city or '' }}"></label><label>Country<input name="country" maxlength="100" value="{{ account.country or '' }}"></label></div>
+          {% if account.account_type == 'organization' %}<label>Organisation name<input name="organization_name" required maxlength="140" value="{{ account.organization_name or '' }}"></label><label>Organisation website<input name="organization_website" type="url" maxlength="300" value="{{ account.organization_website or '' }}"></label>{% endif %}
+          <button type="submit">Save profile changes</button>
+        </form>
+        {% if account.account_type == 'organization' %}
+        <section class="verification-panel" aria-labelledby="orgVerificationTitle">
+          <span class="section-kicker">ORGANISATION TRUST PROFILE</span>
+          <h3 id="orgVerificationTitle">Organisation verification</h3>
+          {% set verification_status = verification_request.status if verification_request else 'not_submitted' %}
+          <p><span class="verification-status {{ verification_status }}">{% if verification_status == 'verified' %}✓ Identity evidence reviewed{% elif verification_status == 'pending' %}Under review{% elif verification_status == 'needs_info' %}More information needed{% elif verification_status == 'rejected' %}Request not approved{% else %}Not submitted{% endif %}</span></p>
+          {% if verification_status == 'verified' %}
+            <p>The organisation's registration details and public contact evidence were reviewed by a LIFEGRID administrator on {{ verification_request.reviewed_at }}. This is a LIFEGRID evidence-review label, not government accreditation, a guarantee of service quality, or an endorsement.</p>
+            {% if verification_request.admin_note %}<div class="verification-note"><strong>Review summary:</strong> {{ verification_request.admin_note }}</div>{% endif %}
+            <div class="verification-note" style="margin-top:10px">Evidence checks recorded: public registry ✓ · official website ✓ · contact channel ✓</div>
+          {% elif verification_status == 'pending' %}
+            <p>Your request was submitted on {{ verification_request.submitted_at }} and is waiting for administrator review. The organisation is not verified yet.</p>
+          {% elif verification_status in ['needs_info','rejected'] %}
+            <p>{{ 'The reviewer needs additional information before continuing.' if verification_status == 'needs_info' else 'The submitted evidence was not sufficient for approval. You may correct the information and submit a new request.' }}</p>
+            {% if verification_request.admin_note %}<div class="verification-warning"><strong>Reviewer note:</strong> {{ verification_request.admin_note }}</div>{% endif %}
+          {% else %}
+            <p>Submit a public registration record and contact details for manual review. Add an official HTTPS website to your profile first. Do not upload identity documents, personal ID numbers, passwords or private records here.</p>
+          {% endif %}
+          {% if verification_status != 'verified' and verification_status != 'pending' %}
+            <form class="verification-form" method="post" action="{{ url_for('account_page') }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="submit_organization_verification">
+              <label>Legal organisation name<input name="legal_name" required maxlength="160" value="{{ verification_request.legal_name if verification_request else account.organization_name }}" placeholder="Exact name shown in the public registry"></label>
+              <div class="form-grid">
+                <label>Organisation type<select name="organization_type" required>{% for value,label in [('ngo','NGO'),('nonprofit','Non-profit'),('charity','Charity'),('trust','Trust'),('society','Society'),('company','Registered company'),('public_service','Public service'),('other','Other')] %}<option value="{{ value }}" {{ 'selected' if verification_request and verification_request.organization_type == value else '' }}>{{ label }}</option>{% endfor %}</select></label>
+                <label>Registration / licence number<input name="registration_number" required maxlength="100" value="{{ verification_request.registration_number if verification_request else '' }}" placeholder="Public registration reference"></label>
+              </div>
+              <div class="form-grid">
+                <label>Registration country<input name="registration_country" required maxlength="80" value="{{ verification_request.registration_country if verification_request else account.country or '' }}" placeholder="Country where registered"></label>
+                <label>Registering authority<input name="registry_authority" required maxlength="120" value="{{ verification_request.registry_authority if verification_request else '' }}" placeholder="Official registrar / authority"></label>
+              </div>
+              <label>Official public registry link (HTTPS)<input name="registry_url" type="url" inputmode="url" required maxlength="300" value="{{ verification_request.registry_url if verification_request else '' }}" placeholder="https://official-registry.example/record"></label>
+              <label>Public organisation contact email<input name="public_contact_email" type="email" required maxlength="254" value="{{ verification_request.public_contact_email if verification_request else account.email }}" placeholder="A published organisation email address"></label>
+              <label>Additional context (optional)<textarea name="verification_notes" maxlength="700" placeholder="Explain any name differences or where the public record can be found.">{{ verification_request.notes if verification_request else '' }}</textarea></label>
+              <label class="verification-declaration"><input type="checkbox" name="verification_declaration" value="yes" required><span>I confirm these details are accurate, the registry link is public, and LIFEGRID may review this public evidence. I understand that submitting a request does not make the organisation verified.</span></label>
+              <button type="submit">Submit for manual verification ↗</button>
+            </form>
+          {% endif %}
+          {% if verification_history %}<div class="verification-history"><strong>Review history</strong>{% for item in verification_history %}<div class="verification-history-item"><strong>{{ item.action|replace('_',' ')|title }}</strong> · {{ item.created_at }}<br>{{ item.review_note }}</div>{% endfor %}</div>{% endif %}
+          <p class="account-note" style="margin-top:14px">LIFEGRID checks the supplied public registration record, official website and public contact route. No automatic government database connection is implied. A verified LIFEGRID organisation badge means these evidence checks were recorded by a moderator; it is not a legal certification.</p>
+        </section>
+        {% endif %}
+        <h2 class="account-section-title">Change password</h2>
+        <form class="account-form" method="post" action="{{ url_for('account_page') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="change_password"><div class="form-grid"><label>Current password<input type="password" name="current_password" required autocomplete="current-password"></label><label>New password (12+ characters)<input type="password" name="new_password" required minlength="12" maxlength="128" autocomplete="new-password"></label></div><button type="submit">Update password</button></form>
+      </section>
+
+      <section class="account-card" style="margin-top:18px">
+        <h2>My submissions</h2><p>Track the moderation status of listings or community updates submitted while signed in.</p>
+        <h3 class="account-section-title">Service suggestions</h3><div class="submission-list">{% for item in submissions.services %}<div class="submission-row"><div><strong>{{ item.name }}</strong><small>{{ item.category }} · {{ item.city }} · {{ item.created_at }}</small></div><span class="submission-status {{ item.status }}">{{ item.status }}</span></div>{% else %}<p class="account-note">No service suggestions submitted from this account.</p>{% endfor %}</div>
+        <h3 class="account-section-title">Community posts</h3><div class="submission-list">{% for item in submissions.community %}<div class="submission-row"><div><strong>{{ item.title }}</strong><small>{{ item.type }} · {{ item.location }} · {{ item.created_at }}</small></div><span class="submission-status {{ item.status }}">{{ item.status }}</span></div>{% else %}<p class="account-note">No community posts submitted from this account.</p>{% endfor %}</div>
+        <div class="account-bottom-actions"><a class="account-button" href="/#help">Explore LIFEGRID ↗</a><form method="post" action="{{ url_for('account_logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="account-logout" type="submit">Sign out</button></form></div>
+      </section>
+    {% endif %}
+  </main>
+  <script src="{{ url_for('static', filename='js/account.js') }}" defer></script>
+</body>
+</html>

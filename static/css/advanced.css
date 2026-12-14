@@ -1,0 +1,76 @@
+
+/* ============================================================
+   LIFEGRID — advanced interaction layer
+   Command palette, progress bar, connectivity notice.
+   ============================================================ */
+
+.lg-progress{
+  position:fixed;top:0;left:0;right:0;height:3px;z-index:2000;
+  background:linear-gradient(90deg,#0e8f83,#69e2cb);
+  transform:scaleX(0);transform-origin:0 50%;
+  pointer-events:none;
+}
+
+.lg-palette[hidden]{display:none}
+.lg-palette{position:fixed;inset:0;z-index:3000;display:grid;place-items:start center;padding-top:12vh}
+.lg-palette__scrim{position:absolute;inset:0;background:rgba(5,15,28,.55);backdrop-filter:blur(3px)}
+.lg-palette__dialog{
+  position:relative;width:min(560px,calc(100% - 32px));
+  background:#fff;border-radius:16px;overflow:hidden;
+  box-shadow:0 30px 90px rgba(4,16,32,.4);
+  border:1px solid rgba(14,143,131,.2);
+}
+.lg-palette__field{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid #e6eeee}
+.lg-palette__field svg{width:20px;height:20px;fill:none;stroke:#5b7285;stroke-width:1.8;flex:none}
+.lg-palette__field input{
+  flex:1;border:0;outline:0;background:transparent;font-size:16px;color:#0b1b31;min-width:0;
+}
+.lg-palette__field kbd,.lg-palette__foot kbd,.lg-palette__trigger kbd{
+  font-family:'DM Sans',sans-serif;font-size:10px;font-weight:700;
+  border:1px solid #dbe5e8;border-bottom-width:2px;border-radius:5px;
+  padding:2px 6px;color:#5f7083;background:#f7fafa;
+}
+.lg-palette__list{list-style:none;margin:0;padding:8px;max-height:46vh;overflow-y:auto}
+.lg-palette__item{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:11px 12px;border-radius:10px;cursor:pointer;color:#0b1b31;font-size:15px;
+}
+.lg-palette__item small{color:#6b7f92;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.lg-palette__item.is-active{background:#e9f6f3}
+.lg-palette__empty{padding:20px 12px;color:#6b7f92;font-size:14px;text-align:center;list-style:none}
+.lg-palette__foot{
+  display:flex;justify-content:space-between;gap:12px;padding:10px 16px;
+  border-top:1px solid #eef3f4;color:#6b7f92;font-size:11px;
+}
+.lg-palette__foot span{display:flex;align-items:center;gap:6px}
+
+.lg-palette__trigger{
+  position:fixed;right:22px;bottom:22px;z-index:1500;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 14px;min-height:44px;
+  background:#08172a;color:#e8f4f2;border:1px solid rgba(105,226,203,.35);
+  border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;
+  box-shadow:0 12px 30px rgba(6,20,38,.28);
+}
+.lg-palette__trigger svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+.lg-palette__trigger:hover{border-color:#69e2cb;color:#69e2cb}
+
+.lg-conn{
+  position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:1400;
+  max-width:min(520px,calc(100% - 32px));
+  background:#8f1d14;color:#fff;padding:10px 16px;border-radius:10px;
+  font-size:13px;line-height:1.45;box-shadow:0 12px 30px rgba(6,20,38,.3);
+}
+.lg-conn[hidden]{display:none}
+
+html.lg-palette-open{overflow:hidden}
+
+@media (max-width:640px){
+  .lg-palette__trigger span,.lg-palette__trigger kbd{display:none}
+  .lg-palette__trigger{right:16px;bottom:16px;padding:12px}
+  .lg-palette{padding-top:8vh}
+  .lg-conn{bottom:76px}
+}
+@media (prefers-reduced-motion:reduce){
+  .lg-palette__scrim{backdrop-filter:none}
+}

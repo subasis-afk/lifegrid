@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071326"><title>LIFEGRID Admin Control Room</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/polish.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/refresh.css') }}?v=4.2.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/advanced.css') }}?v=4.2.0">
+  <script defer src="{{ url_for('static', filename='js/advanced.js') }}?v=4.2.0"></script>
+  <style>
+    body.admin-page{background:#f2f6f7;color:#142a37;min-height:100vh}.admin-wrap{width:min(1120px,calc(100% - 40px));margin:50px auto 90px}.admin-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:36px}.admin-brand{font:800 22px Manrope,sans-serif;letter-spacing:.12em;color:#102d3c}.admin-brand span{color:#16998b}.admin-top a{color:#167d76;text-decoration:none;font-weight:700}.admin-title h1{font:800 clamp(32px,5vw,48px) Manrope,sans-serif;margin:8px 0;color:#132e3d}.admin-title p{color:#60737b;line-height:1.7;max-width:680px}.admin-card{background:#fff;border:1px solid #dce7e8;border-radius:18px;padding:28px;box-shadow:0 14px 40px rgba(15,42,52,.06);margin-top:22px}.admin-auth{max-width:520px;margin:55px auto}.admin-form{display:grid;gap:16px}.admin-form label{display:grid;gap:7px;font-weight:700;color:#39515d}.admin-form input{height:46px;padding:0 13px;border:1px solid #cad9dc;border-radius:9px;font:inherit}.admin-form select,.review-actions select{min-height:42px;padding:8px 11px;border:1px solid #cad9dc;border-radius:9px;background:#fff;color:#183845;font:inherit}.admin-form textarea{min-height:90px;padding:11px 13px;border:1px solid #cad9dc;border-radius:9px;font:inherit;resize:vertical}.admin-btn{border:0;border-radius:9px;background:#087d76;color:white;padding:13px 18px;font-weight:800;cursor:pointer}.admin-alert{padding:12px 15px;border-radius:10px;margin:10px 0;background:#eaf5f1;color:#146a55}.admin-alert.error{background:#fff0ed;color:#9b382b}.admin-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:24px 0}.admin-stat{padding:18px;background:#fff;border:1px solid #dce7e8;border-radius:14px}.admin-stat strong{display:block;font:800 27px Manrope;color:#087d76}.admin-stat span{font-size:12px;color:#65767c;text-transform:uppercase;letter-spacing:.08em}.review-list{display:grid;gap:14px}.review-item{border:1px solid #dbe6e8;border-radius:13px;padding:18px;background:#fff}.review-item h3{font:700 17px Manrope;margin:5px 0 8px}.review-item p{line-height:1.6;color:#546970;margin:8px 0}.review-meta{font-size:12px;color:#73858a;text-transform:uppercase;letter-spacing:.06em}.review-actions{display:flex;gap:9px;margin-top:14px}.review-actions button{border:0;border-radius:8px;padding:10px 15px;font-weight:700;cursor:pointer}.approve{background:#dcf4e8;color:#126443}.reject{background:#fff0ed;color:#9b382b}.empty-review{padding:24px;border:1px dashed #c6d5d9;border-radius:12px;color:#73858a;text-align:center}.admin-section-title{font:800 23px Manrope;margin:33px 0 14px;color:#183845}.admin-note{font-size:13px;line-height:1.7;color:#687b83}.verification-review-meta{font-size:12px;color:#71848a;line-height:1.6}.verification-evidence{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.verification-checks{display:grid;gap:9px;margin:13px 0}.verification-checks label{display:flex;gap:9px;align-items:flex-start;color:#435b63;font-size:13px;font-weight:600}.verification-checks input{margin-top:3px}.review-note-field{display:grid;gap:7px;margin:12px 0;color:#435b63;font-weight:700}.review-note-field textarea{min-height:78px;border:1px solid #cbd9dc;border-radius:9px;padding:10px;font:inherit}.verification-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.verification-actions button{border:0;border-radius:8px;padding:10px 13px;font-weight:800;cursor:pointer}.verify-org{background:#dff4e8;color:#126443}.more-info-org{background:#fff2d7;color:#775619}.reject-org{background:#fff0ed;color:#9b382b}.evidence-caveat{background:#f1f7f7;border-radius:9px;padding:11px 13px;color:#4e676e;font-size:12px;line-height:1.6;margin-top:10px}.logout-form{margin:0}.logout-form button{border:1px solid #cfdddd;background:#fff;padding:9px 13px;border-radius:8px;color:#38545e;font-weight:700;cursor:pointer}
+    .admin-nav{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 25px}.admin-nav a,.report-link{display:inline-flex;align-items:center;border:1px solid #d3e1e3;border-radius:999px;background:#fff;color:#176d68;padding:9px 13px;text-decoration:none;font-size:13px;font-weight:800}.admin-nav a:hover,.report-link:hover{background:#eaf7f5}.admin-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:18px 0}.admin-stat-grid .admin-stat{min-width:0}.admin-section{scroll-margin-top:16px}.admin-toolbar{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:16px 0}.admin-filters{display:grid;grid-template-columns:2fr repeat(3,minmax(130px,1fr)) auto;gap:9px;align-items:end;margin:15px 0}.admin-filters label{display:grid;gap:6px;color:#506872;font-size:12px;font-weight:800}.admin-filters input,.admin-filters select{height:42px;min-width:0;padding:0 10px;border:1px solid #cad9dc;border-radius:9px;background:#fff;color:#183845;font:inherit}.admin-filters button,.account-action{height:42px;border:0;border-radius:9px;background:#087d76;color:#fff;padding:0 15px;font-weight:800;cursor:pointer}.account-table-wrap{overflow-x:auto;border:1px solid #dce7e8;border-radius:13px}.account-table{width:100%;border-collapse:collapse;min-width:850px;background:#fff}.account-table th,.account-table td{padding:12px 13px;border-bottom:1px solid #e7eeee;text-align:left;font-size:13px;vertical-align:middle}.account-table th{background:#f5f9f9;color:#526a73;font-size:11px;letter-spacing:.06em;text-transform:uppercase}.account-name{font-weight:800;color:#173b47}.account-sub{color:#72858a;font-size:11px;margin-top:4px}.status-pill{display:inline-flex;padding:5px 8px;border-radius:999px;background:#eef3f3;color:#566d73;font-size:11px;font-weight:800}.status-pill.active,.status-pill.verified{background:#e1f4e9;color:#176447}.status-pill.disabled,.status-pill.rejected{background:#fff0ed;color:#9b382b}.status-pill.pending{background:#fff5df;color:#795d1b}.account-action.danger{background:#fff0ed;color:#9b382b;border:1px solid #f3d4cd}.account-action.neutral{background:#e7f5ef;color:#176447;border:1px solid #cae9d8}.account-action{height:34px;padding:0 11px;font-size:12px}.account-pagination{display:flex;gap:7px;align-items:center;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}.account-pagination a,.account-pagination span{padding:7px 10px;border:1px solid #d9e5e7;border-radius:8px;color:#176d68;text-decoration:none;font-size:12px;font-weight:800}.account-pagination .current{background:#087d76;color:#fff;border-color:#087d76}.analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.analytics-card{border:1px solid #dce7e8;border-radius:14px;padding:18px;background:#fff}.analytics-card h3{font:800 17px Manrope;color:#183845;margin:0 0 14px}.metric-bars{display:grid;gap:13px}.metric-row{display:grid;grid-template-columns:70px 1fr 45px;gap:9px;align-items:center;font-size:12px;color:#60757b}.metric-track{height:10px;border-radius:99px;background:#edf2f2;overflow:hidden}.metric-fill{height:100%;background:#15998a;border-radius:99px}.metric-fill.alt{background:#477cb5}.status-breakdown{display:grid;gap:11px}.status-breakdown-row{display:flex;justify-content:space-between;gap:10px;align-items:center;border-bottom:1px solid #edf2f2;padding-bottom:9px;font-size:13px;color:#50666e}.audit-row{display:grid;grid-template-columns:150px 1fr auto;gap:10px;align-items:start;padding:13px 0;border-bottom:1px solid #e8eeee}.audit-row:last-child{border-bottom:0}.audit-row strong{font-size:13px;color:#203f4b}.audit-row p{margin:4px 0 0;font-size:12px;color:#677b81;line-height:1.5}.audit-tag{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#14796f;font-weight:900}.admin-divider{border:0;border-top:1px solid #e5eded;margin:24px 0}.empty-review.compact{padding:16px}.report-actions{display:flex;gap:8px;flex-wrap:wrap}
+    @media(max-width:900px){.admin-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-grid{grid-template-columns:1fr}}
+    @media(max-width:560px){.admin-stat-grid{grid-template-columns:1fr 1fr}.admin-filters{grid-template-columns:1fr}.audit-row{grid-template-columns:1fr}.admin-nav a{font-size:12px}}
+    
+    @media(max-width:720px){.admin-stats{grid-template-columns:repeat(2,1fr)}.verification-evidence{grid-template-columns:1fr}.admin-top{align-items:flex-start}.admin-card{padding:18px}.admin-wrap{width:min(100% - 28px,1120px)}}
+  </style>
+</head>
+<body class="admin-page">
+  <main class="admin-wrap">
+    <div class="admin-top"><a class="admin-brand" href="/">LIFE<span>GRID</span> / CONTROL ROOM</a><a href="/">← Return to website</a></div>
+    <div class="admin-title"><span class="section-kicker">ADMINISTRATION & TRUST</span><h1>Admin control room</h1><p>Monitor platform activity, manage accounts, track organisation verification and review public submissions. Every moderation or account-control action is recorded in the local audit history. Public listings and identity badges still require human review.</p></div>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}<div class="admin-alert {{ category }}">{{ message }}</div>{% endfor %}
+    {% endwith %}
+    {% if not authenticated %}
+      <section class="admin-card admin-auth">
+        {% if setup_mode %}
+          <h2>Create the first administrator</h2><p class="admin-note">This one-time setup creates the local moderator account. Use a unique password of at least 12 characters. There is no default password.</p>
+          <form class="admin-form" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="setup"><label>Administrator username<input name="username" required maxlength="40" autocomplete="username"></label><label>Password<input type="password" name="password" required minlength="12" autocomplete="new-password"></label>{% if admin_setup_token_required %}<label>One-time setup token<input type="password" name="setup_token" required autocomplete="off"></label><p class="admin-note">The initial administrator can only be created with the private setup token configured by the server operator.</p>{% endif %}<button class="admin-btn" type="submit">Create administrator</button></form>
+        {% else %}
+          <h2>Administrator sign in</h2><p class="admin-note">This area is limited to the LIFEGRID administrator account configured on this installation.</p>
+          <form class="admin-form" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="action" value="login"><label>Username<input name="username" required maxlength="40" autocomplete="username"></label><label>Password<input type="password" name="password" required autocomplete="current-password"></label><button class="admin-btn" type="submit">Sign in</button></form>
+        {% endif %}
+      </section>
+    {% else %}
+      <div class="admin-top" style="margin:25px 0 10px"><div class="admin-note">Signed in as <strong>{{ admin_username }}</strong></div><form class="logout-form" method="post" action="/admin/logout"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button type="submit">Sign out</button></form></div>
+      <nav class="admin-nav" aria-label="Administrator sections">
+        <a href="#overview">Overview</a><a href="#analytics">Analytics</a><a href="#accounts">Accounts</a><a href="#content">Content</a><a href="#verification">Verification</a><a href="#fact-checks">Fact-checks</a><a href="#response-reports">Incident reports</a><a href="#directory-reports">Directory reports</a><a href="#moderation">Moderation queues</a><a href="#resource-coordination">Resource coordination</a><a href="#audit">Audit history</a><a href="#admin-security">Security</a>
+      </nav>
+      <section id="overview" class="admin-section">
+        <div class="admin-toolbar"><div><h2 class="admin-section-title" style="margin:0">Platform overview</h2><p class="admin-note">Current totals from the LIFEGRID database.</p></div><div class="report-actions"><a class="report-link" href="{{ url_for('admin_reports_csv', type='overview') }}">Download overview CSV</a><a class="report-link" href="{{ url_for('admin_reports_csv', type='audit') }}">Download audit CSV</a></div></div>
+        <section class="admin-stat-grid">
+          <div class="admin-stat"><strong>{{ stats.total_accounts }}</strong><span>Total accounts</span></div>
+          <div class="admin-stat"><strong>{{ stats.active_accounts }}</strong><span>Active accounts</span></div>
+          <div class="admin-stat"><strong>{{ stats.organizations }}</strong><span>Organisation accounts</span></div>
+          <div class="admin-stat"><strong>{{ stats.verified_organizations }}</strong><span>Verified organisations</span></div>
+          <div class="admin-stat"><strong>{{ stats.pending_total }}</strong><span>Total pending reviews</span></div>
+          <div class="admin-stat"><strong>{{ stats.directory_reports_pending }}</strong><span>Directory correction reports</span></div>
+          <div class="admin-stat"><strong>{{ stats.incident_reports_open }}</strong><span>Open incident reports</span></div>
+          <div class="admin-stat"><strong>{{ stats.published_posts }}</strong><span>Published community posts</span></div>
+          <div class="admin-stat"><strong>{{ stats.groups_approved }}</strong><span>Approved community groups</span></div>
+          <div class="admin-stat"><strong>{{ stats.volunteer_approved }}</strong><span>Approved volunteer signups</span></div>
+        </section>
+      </section>
+      <section id="analytics" class="admin-section">
+        <div class="admin-toolbar"><div><h2 class="admin-section-title" style="margin:0">Analytics</h2><p class="admin-note">Monthly account registrations and non-demo submissions for the latest six calendar months.</p></div></div>
+        <div class="analytics-grid">
+          <article class="analytics-card"><h3>New account registrations</h3><div class="metric-bars">
+            {% for item in monthly_metrics %}<div class="metric-row"><span>{{ item.label }}</span><div class="metric-track"><div class="metric-fill" style="width:{{ item.registration_width }}%"></div></div><strong>{{ item.registrations }}</strong></div>{% endfor %}
+          </div></article>
+          <article class="analytics-card"><h3>Non-demo submissions</h3><div class="metric-bars">
+            {% for item in monthly_metrics %}<div class="metric-row"><span>{{ item.label }}</span><div class="metric-track"><div class="metric-fill alt" style="width:{{ item.submission_width }}%"></div></div><strong>{{ item.submissions }}</strong></div>{% endfor %}
+          </div></article>
+          <article class="analytics-card"><h3>Account composition</h3><div class="status-breakdown">
+            <div class="status-breakdown-row"><span>Personal accounts</span><strong>{{ stats.people }}</strong></div>
+            <div class="status-breakdown-row"><span>Organisation accounts</span><strong>{{ stats.organizations }}</strong></div>
+            <div class="status-breakdown-row"><span>Active accounts</span><strong>{{ stats.active_accounts }}</strong></div>
+            <div class="status-breakdown-row"><span>Deactivated accounts</span><strong>{{ stats.disabled_accounts }}</strong></div>
+          </div></article>
+          <article class="analytics-card"><h3>Organisation verification status</h3><div class="status-breakdown">
+            {% for item in organization_statuses %}<div class="status-breakdown-row"><span>{{ item.status|replace('_',' ')|title }}</span><strong>{{ item.total }}</strong></div>{% else %}<p class="admin-note">No organisation accounts yet.</p>{% endfor %}
+          </div></article>
+        </div>
+      </section>
+
+      <section id="accounts" class="admin-section">
+        <div class="admin-toolbar"><div><h2 class="admin-section-title" style="margin:0">User & organisation management</h2><p class="admin-note">{{ account_total_filtered }} matching accounts · Showing up to 25 per page. Deactivation blocks sign-in and hides account-attributed public listings.</p></div></div>
+        <form class="admin-filters" method="get" action="{{ url_for('admin') }}">
+          <label>Search name, email or organisation<input type="search" name="q" maxlength="80" value="{{ account_filters.q }}" placeholder="Search accounts"></label>
+          <label>Account type<select name="account_type"><option value="all" {% if account_filters.account_type == 'all' %}selected{% endif %}>All types</option><option value="person" {% if account_filters.account_type == 'person' %}selected{% endif %}>Personal</option><option value="organization" {% if account_filters.account_type == 'organization' %}selected{% endif %}>Organisation</option></select></label>
+          <label>Account state<select name="account_state"><option value="all" {% if account_filters.account_state == 'all' %}selected{% endif %}>All states</option><option value="active" {% if account_filters.account_state == 'active' %}selected{% endif %}>Active</option><option value="disabled" {% if account_filters.account_state == 'disabled' %}selected{% endif %}>Deactivated</option></select></label>
+          <label>Organisation status<select name="organization_status"><option value="all" {% if account_filters.organization_status == 'all' %}selected{% endif %}>All statuses</option><option value="not_submitted" {% if account_filters.organization_status == 'not_submitted' %}selected{% endif %}>Not submitted</option><option value="pending" {% if account_filters.organization_status == 'pending' %}selected{% endif %}>Pending</option><option value="needs_info" {% if account_filters.organization_status == 'needs_info' %}selected{% endif %}>Needs info</option><option value="verified" {% if account_filters.organization_status == 'verified' %}selected{% endif %}>Verified</option><option value="rejected" {% if account_filters.organization_status == 'rejected' %}selected{% endif %}>Rejected</option></select></label>
+          <button type="submit">Apply filters</button>
+        </form>
+        <div class="account-table-wrap"><table class="account-table"><thead><tr><th>Account</th><th>Type</th><th>Location</th><th>Organisation status</th><th>Account state</th><th>Joined</th><th>Control</th></tr></thead><tbody>
+          {% for item in accounts %}<tr>
+            <td><div class="account-name">{{ item.full_name }}</div><div class="account-sub">{{ item.email }}</div>{% if item.organization_name %}<div class="account-sub">{{ item.organization_name }}</div>{% endif %}</td>
+            <td>{{ item.account_type|title }}</td><td>{{ item.city or '—' }}{% if item.country %}, {{ item.country }}{% endif %}</td>
+            <td>{% if item.account_type == 'organization' %}<span class="status-pill {{ item.organization_status }}">{{ item.organization_status|replace('_',' ')|title }}</span>{% else %}—{% endif %}</td>
+            <td><span class="status-pill {{ 'active' if item.is_active else 'disabled' }}">{{ 'Active' if item.is_active else 'Deactivated' }}</span></td>
+            <td>{{ item.created_at[:10] if item.created_at else '—' }}</td>
+            <td><form method="post" action="{{ url_for('admin_account_status', account_id=item.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><input type="hidden" name="return_q" value="{{ account_filters.q }}"><input type="hidden" name="return_type" value="{{ account_filters.account_type }}"><input type="hidden" name="return_state" value="{{ account_filters.account_state }}"><input type="hidden" name="return_org_status" value="{{ account_filters.organization_status }}"><input type="hidden" name="return_page" value="{{ account_page }}">{% if item.is_active %}<button class="account-action danger" name="action" value="deactivate" type="submit" data-confirm="Deactivate this account? Its access and attributed public listings will be suspended.">Deactivate</button>{% else %}<button class="account-action neutral" name="action" value="activate" type="submit">Reactivate</button>{% endif %}</form></td>
+          </tr>{% else %}<tr><td colspan="7"><div class="empty-review compact">No accounts match these filters.</div></td></tr>{% endfor %}
+        </tbody></table></div>
+        {% if account_total_pages > 1 %}<nav class="account-pagination" aria-label="Account pages">{% if account_page > 1 %}<a href="{{ url_for('admin', q=account_filters.q, account_type=account_filters.account_type, account_state=account_filters.account_state, organization_status=account_filters.organization_status, page=account_page-1) }}">Previous</a>{% endif %}{% for page_number in account_pages %}{% if page_number == account_page %}<span class="current">{{ page_number }}</span>{% else %}<a href="{{ url_for('admin', q=account_filters.q, account_type=account_filters.account_type, account_state=account_filters.account_state, organization_status=account_filters.organization_status, page=page_number) }}">{{ page_number }}</a>{% endif %}{% endfor %}{% if account_page < account_total_pages %}<a href="{{ url_for('admin', q=account_filters.q, account_type=account_filters.account_type, account_state=account_filters.account_state, organization_status=account_filters.organization_status, page=account_page+1) }}">Next</a>{% endif %}</nav>{% endif %}
+      </section>
+      <hr class="admin-divider">
+
+
+      <section id="content" class="admin-section">
+        <div class="admin-toolbar"><div><h2 class="admin-section-title" style="margin:0">Content management</h2><p class="admin-note">Edit, publish or remove user-submitted service and community records. Sample/demo records are intentionally read-only.</p></div></div>
+        <h3 class="admin-section-title">Service directory records</h3>
+        <div class="review-list">
+          {% for item in managed_services %}<article class="review-item">
+            <div class="review-meta">{{ item.category }} · {{ item.city }} · {{ item.status|title }} · {{ item.created_at }}</div>
+            <h3>{{ item.name }}</h3><p>{{ item.description }}</p><p><strong>Provider:</strong> {{ item.provider }} · <strong>Availability:</strong> {{ item.availability }}</p>
+            <details><summary style="cursor:pointer;color:#087d76;font-weight:800">Edit service record</summary>
+              <form class="admin-form" method="post" action="{{ url_for('admin_manage_content', item_type='service', item_id=item.id) }}" style="margin-top:14px">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <label>Service name<input name="name" maxlength="120" value="{{ item.name }}" required></label>
+                <label>Category<input name="category" maxlength="50" value="{{ item.category }}" required></label>
+                <label>City<input name="city" maxlength="100" value="{{ item.city }}" required></label>
+                <label>Description<input name="description" maxlength="1000" value="{{ item.description }}" required></label>
+                <label>Provider<input name="provider" maxlength="140" value="{{ item.provider }}" required></label>
+                <label>Availability note<input name="availability" maxlength="140" value="{{ item.availability }}" required></label>
+                <label>Source URL<input name="source_url" maxlength="300" value="{{ item.source_url or '' }}"></label>
+                <button class="admin-btn" type="submit" name="action" value="update">Save changes</button>
+              </form>
+            </details>
+            <div class="review-actions">
+              {% if item.status != 'approved' %}<form method="post" action="{{ url_for('admin_manage_content', item_type='service', item_id=item.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="approve" name="action" value="publish">Publish / restore</button></form>{% endif %}
+              {% if item.status != 'rejected' %}<form method="post" action="{{ url_for('admin_manage_content', item_type='service', item_id=item.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="reject" name="action" value="remove" data-confirm="Remove this service from public listings?">Remove from public</button></form>{% endif %}
+            </div>
+          </article>{% else %}<div class="empty-review">No user-submitted service records to manage.</div>{% endfor %}
+        </div>
+        <h3 class="admin-section-title">Community records</h3>
+        <div class="review-list">
+          {% for item in managed_community %}<article class="review-item">
+            <div class="review-meta">{{ item.type }} · {{ item.location }} · {{ item.status|title }} · {{ item.created_at }}</div>
+            <h3>{{ item.title }}</h3><p>{{ item.description }}</p><p><strong>Organisation / group:</strong> {{ item.organisation }}</p>
+            <details><summary style="cursor:pointer;color:#087d76;font-weight:800">Edit community record</summary>
+              <form class="admin-form" method="post" action="{{ url_for('admin_manage_content', item_type='community', item_id=item.id) }}" style="margin-top:14px">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <label>Type<input name="type" maxlength="60" value="{{ item.type }}" required></label>
+                <label>Title<input name="title" maxlength="160" value="{{ item.title }}" required></label>
+                <label>Organisation / group<input name="organisation" maxlength="140" value="{{ item.organisation }}" required></label>
+                <label>Location<input name="location" maxlength="140" value="{{ item.location }}" required></label>
+                <label>Description<input name="description" maxlength="1200" value="{{ item.description }}" required></label>
+                <button class="admin-btn" type="submit" name="action" value="update">Save changes</button>
+              </form>
+            </details>
+            <div class="review-actions">
+              {% if item.status != 'approved' %}<form method="post" action="{{ url_for('admin_manage_content', item_type='community', item_id=item.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="approve" name="action" value="publish">Publish / restore</button></form>{% endif %}
+              {% if item.status != 'rejected' %}<form method="post" action="{{ url_for('admin_manage_content', item_type='community', item_id=item.id) }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="reject" name="action" value="remove" data-confirm="Remove this community post from public listings?">Remove from public</button></form>{% endif %}
+            </div>
+          </article>{% else %}<div class="empty-review">No user-submitted community records to manage.</div>{% endfor %}
+        </div>
+      </section>
+
+      <section id="fact-checks" class="admin-section">
+        <div class="admin-toolbar"><div><h2 class="admin-section-title" style="margin:0">Verify Before You Forward · Fact-check desk</h2><p class="admin-note">Publish verified clarifications with official sources, or review claims submitted by users. Pending submissions remain hidden from the public Trust Centre until approved.</p></div></div>
+        <div class="admin-card" style="margin-top:0;margin-bottom:18px">
+          <h3 style="margin-top:0">Publish a new clarification directly</h3>
+          <form class="admin-form" method="post" action="{{ url_for('admin_create_fact_check') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label>Claim or rumour text<input name="claim_text" maxlength="300" required placeholder="e.g. Rumour claiming main bridge on NH-16 is closed"></label>
+            <div class="form-grid">
+              <label>Verdict<select name="verdict" required><option value="verified">Official / Verified</option><option value="false">False / Debunked</option><option value="unconfirmed">Unconfirmed / Developing</option></select></label>
+              <label>Region<input name="region" maxlength="80" placeholder="e.g. Khordha, Odisha"></label>
+            </div>
+            <label>Official clarification summary<textarea name="summary" maxlength="600" required placeholder="Summarise what official bulletins state with exact dates/context."></textarea></label>
+            <div class="form-grid">
+              <label>Official source name<input name="source_label" maxlength="120" required placeholder="e.g. PIB Fact Check / OSDMA"></label>
+              <label>Official source HTTPS link<input name="source_url" type="url" maxlength="300" required placeholder="https://..."></label>
+            </div>
+            <button class="admin-btn" type="submit">Publish fact-check</button>
+          </form>
+        </div>
+        <div class="review-list">
+          {% for item in pending_fact_checks %}
+            <article class="review-item">
+              <div class="review-meta">{{ item.created_at }} · {{ item.region }} · Submitted by {{ item.submitter_name or 'Member' }}</div>
+              <h3>{{ item.claim_text }}</h3>
+              {% if item.source_label %}<p class="admin-note"><strong>Where seen:</strong> {{ item.source_label }}</p>{% endif %}
+              <form class="admin-form" method="post" action="{{ url_for('admin_review_fact_check', check_id=item.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <div class="form-grid">
+                  <label>Verdict<select name="verdict" required><option value="verified">Official / Verified</option><option value="false">False / Debunked</option><option value="unconfirmed">Unconfirmed / Developing</option></select></label>
+                  <label>Official source name<input name="source_label" maxlength="120" required placeholder="e.g. PIB Fact Check / NDMA"></label>
+                </div>
+                <label>Official source HTTPS link<input name="source_url" type="url" maxlength="300" required placeholder="https://..."></label>
+                <label>Clarification summary<textarea name="summary" maxlength="600" required placeholder="Summarise the verified official guidance."></textarea></label>
+                <div class="review-actions"><button class="approve" name="action" value="approve" type="submit">Approve &amp; publish</button><button class="reject" name="action" value="reject" type="submit">Reject</button></div>
+              </form>
+            </article>
+          {% else %}<div class="empty-review">No user-submitted claims are waiting for fact-check review.</div>{% endfor %}
+        </div>
+      </section>
+
+      <section id="response-reports" class="admin-section">
+        <div class="admin-toolbar"><div><h2 class="admin-section-title" style="margin:0">Private incident information reports</h2><p class="admin-note">These reports are private to the submitting account and LIFEGRID administrators. They are not emergency calls, validated incident facts or dispatch assignments. Contact official emergency services for immediate danger. A moderator status change does not mean responders have been sent.</p></div></div>
+        <div class="review-list">
+          {% for item in pending_incident_reports %}
+            <article class="review-item">
+              <div class="review-meta">{{ item.reference_code }} · {{ item.category|replace('_',' ')|title }} · {{ item.created_at }}</div>
+              <h3>{{ item.title }}</h3>
+              <p><strong>Approximate area:</strong> {{ item.approximate_area }} · <strong>Self-reported urgency:</strong> {{ item.self_reported_urgency|replace('_',' ')|title }}</p>
+              <p>{{ item.details }}</p>
+              <p class="admin-note">Submitted by {{ item.reporter_name }} ({{ item.reporter_email }}) · Current status: {{ item.status|replace('_',' ')|title }}</p>
+              {% if item.coordinator_note %}<p class="admin-note"><strong>Previous note:</strong> {{ item.coordinator_note }}</p>{% endif %}
+              <form class="admin-form" method="post" action="{{ url_for('admin_review_incident_report', report_id=item.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <label>Private moderator note<textarea name="review_note" required minlength="10" maxlength="600" placeholder="Record what was reviewed or what information is still uncertain. Do not promise dispatch or rescue."></textarea></label>
+                <div class="form-grid"><label>Update workflow status<select name="status" required><option value="reviewing">Under moderator review</option><option value="coordination">Coordination note recorded</option><option value="closed">Close report</option><option value="rejected">Not accepted</option></select></label></div>
+                <button class="admin-btn" type="submit">Save review update</button>
+              </form>
+            </article>
+          {% else %}<div class="empty-review">No open incident reports are waiting for review.</div>{% endfor %}
+        </div>
+      </section>
+
+      <section id="directory-reports" class="admin-section">
+        <div class="admin-toolbar"><div><h2 class="admin-section-title" style="margin:0">Official directory correction reports</h2><p class="admin-note">Signed-in users can report possible errors in the Odisha source-backed directory. Reports are prompts to re-check the original government source; they do not automatically alter official records or mark a facility unavailable.</p></div></div>
+        <div class="review-list">
+          {% for item in pending_directory_reports %}
+            <article class="review-item">
+              <div class="review-meta">{{ item.created_at }} · {{ item.category|replace('_',' ')|title }} · {{ item.issue_type|replace('_',' ')|title }}</div>
+              <h3>{{ item.record_name }}</h3>
+              <p><strong>Directory location:</strong> {{ item.location }}</p>
+              <p>{{ item.details }}</p>
+              <p class="admin-note">Reported by {{ item.reporter_name }} · Record ID {{ item.record_id }}</p>
+              <p><a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">Re-check original government source ↗</a></p>
+              <form class="admin-form" method="post" action="{{ url_for('admin_review_directory_report', report_id=item.id) }}">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                <label>Moderator review note<textarea name="admin_note" required maxlength="600" placeholder="Record what you re-checked. The source record itself is changed only through a separate code/data update after source verification."></textarea></label>
+                <div class="review-actions"><button class="approve" name="action" value="reviewed" type="submit">Mark source re-checked</button><button class="reject" name="action" value="dismissed" type="submit">Dismiss report</button></div>
+              </form>
+            </article>
+          {% else %}<div class="empty-review">No official directory correction reports are waiting for review.</div>{% endfor %}
+        </div>
+      </section>
+
+      <section id="admin-security" class="admin-section admin-card">
+        <h2 class="admin-section-title" style="margin-top:0">Administrator security</h2>
+        <p class="admin-note">Change the password for the administrator account currently signed in. Use a unique password not used on other sites.</p>
+        <form class="admin-form" method="post" action="{{ url_for('admin_change_password') }}">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+          <label>Current password<input type="password" name="current_password" autocomplete="current-password" required></label>
+          <label>New password<input type="password" name="new_password" minlength="12" maxlength="128" autocomplete="new-password" required></label>
+          <button class="admin-btn" type="submit">Change administrator password</button>
+        </form>
+      </section>
+
+      <h2 id="verification" class="admin-section-title">Organisation verification requests</h2>
+      <p class="admin-note">Only approve after independently checking the public registry record, official website and public contact route. A LIFEGRID verified label is not a government licence, endorsement or guarantee of service quality.</p>
+      <div class="review-list">
+        {% for item in pending_verifications %}
+          <article class="review-item">
+            <div class="review-meta">Request #{{ item.id }} · {{ item.status|replace('_',' ') }} · Submitted {{ item.submitted_at }}</div>
+            <h3>{{ item.legal_name }}</h3>
+            <div class="verification-review-meta">Account profile: {{ item.profile_name }} · {{ item.account_email }} · {{ item.profile_city or 'City not supplied' }}, {{ item.profile_country or 'Country not supplied' }}</div>
+            <div class="verification-evidence">
+              <p><strong>Organisation type:</strong> {{ item.organization_type|replace('_',' ')|title }}</p>
+              <p><strong>Registration ID:</strong> {{ item.registration_number }}</p>
+              <p><strong>Country:</strong> {{ item.registration_country }}</p>
+              <p><strong>Registering authority:</strong> {{ item.registry_authority }}</p>
+              <p><strong>Public contact:</strong> {{ item.public_contact_email }}</p>
+              <p><strong>Profile contact:</strong> {{ item.contact_name }} · {{ item.account_email }}</p>
+            </div>
+            <p><strong>Public registry record:</strong> <a href="{{ item.registry_url }}" target="_blank" rel="noopener noreferrer">Open submitted registry link ↗</a></p>
+            {% if item.organization_website %}<p><strong>Organisation website:</strong> <a href="{{ item.organization_website }}" target="_blank" rel="noopener noreferrer">Open organisation website ↗</a></p>{% endif %}
+            {% if item.notes %}<p><strong>Applicant notes:</strong> {{ item.notes }}</p>{% endif %}
+            {% if item.admin_note %}<p class="admin-alert error"><strong>Previous reviewer note:</strong> {{ item.admin_note }}</p>{% endif %}
+            <form method="post" action="/admin/verification/{{ item.id }}/review">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <div class="verification-checks">
+                <label><input type="checkbox" name="registry_checked" value="yes"> I checked the official public registry record and registration number matches.</label>
+                <label><input type="checkbox" name="website_checked" value="yes"> I checked the organisation website and it identifies the same legal organisation.</label>
+                <label><input type="checkbox" name="contact_checked" value="yes"> I checked a published contact route and it is consistent with the organisation.</label>
+              </div>
+              <label class="review-note-field">Review note (required for every decision)<textarea name="review_note" maxlength="700" required placeholder="Record what was checked, the public source, and any limitation."></textarea></label>
+              <div class="verification-actions">
+                <button class="verify-org" name="action" value="verify">Verify after evidence checks</button>
+                <button class="more-info-org" name="action" value="needs_info">Request more information</button>
+                <button class="reject-org" name="action" value="reject">Reject request</button>
+              </div>
+            </form>
+          </article>
+        {% else %}<div class="empty-review">No organisation verification requests are waiting for review.</div>{% endfor %}
+      </div>
+      <div class="evidence-caveat">Review standard: LIFEGRID records that the submitted evidence was checked by a moderator. Do not approve an organisation based only on its self-declared profile, an inaccessible registry page, or an email address without a matching public identity trail.</div>
+      <h2 class="admin-section-title">Recent organisation verification audit</h2>
+      <div class="review-list">
+        {% for item in recent_verification_log %}
+          <article class="review-item">
+            <div class="review-meta">{{ item.created_at }} · {{ item.action|replace('_',' ')|title }} · Reviewer: {{ item.admin_username }}</div>
+            <h3>{{ item.legal_name or item.organization_name or 'Organisation profile' }}</h3>
+            <div class="verification-review-meta">{{ item.account_email or 'Account removed' }} · Request #{{ item.request_id }}</div>
+            <p>{{ item.review_note }}</p>
+          </article>
+        {% else %}<div class="empty-review">No organisation verification decisions have been recorded yet.</div>{% endfor %}
+      </div>
+      <h2 id="moderation" class="admin-section-title">Service listing submissions</h2>
+      <div class="review-list">
+        {% for item in pending_services %}
+          <article class="review-item"><div class="review-meta">{{ item.category }} · {{ item.city }} · Submitted {{ item.created_at }}</div><h3>{{ item.name }}</h3><p>{{ item.description }}</p><p><strong>Provider:</strong> {{ item.provider }}</p>{% if item.lat is not none and item.lng is not none %}<p><strong>Submitted service coordinates:</strong> {{ item.lat }}, {{ item.lng }} <span class="review-meta">(public facility location; verify before approval)</span></p>{% endif %}{% if item.source_url %}<p><a href="{{ item.source_url }}" target="_blank" rel="noopener noreferrer">Open submitted source ↗</a></p>{% endif %}
+            <form class="review-actions" method="post" action="/admin/review/service/{{ item.id }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="approve" name="action" value="approve">Approve & publish</button><button class="reject" name="action" value="reject">Reject</button></form></article>
+        {% else %}<div class="empty-review">No service suggestions are waiting for review.</div>{% endfor %}
+      </div>
+      <h2 class="admin-section-title">Community submissions</h2>
+      <div class="review-list">
+        {% for item in pending_community %}
+          <article class="review-item"><div class="review-meta">{{ item.type }} · {{ item.location }} · Submitted {{ item.created_at }}</div><h3>{{ item.title }}</h3><p>{{ item.description }}</p><p><strong>Organisation / group:</strong> {{ item.organisation }}</p>
+            <form class="review-actions" method="post" action="/admin/review/community/{{ item.id }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="approve" name="action" value="approve">Approve & publish</button><button class="reject" name="action" value="reject">Reject</button></form></article>
+        {% else %}<div class="empty-review">No community posts are waiting for review.</div>{% endfor %}
+      </div>
+      <h2 class="admin-section-title">Community group requests</h2>
+      <div class="review-list">{% for item in pending_groups %}<article class="review-item"><div class="review-meta">Submitted {{ item.created_at }} · {{ item.location }}</div><h3>{{ item.name }}</h3><p>{{ item.description }}</p><p><strong>Creator:</strong> {{ item.creator_name }} · {{ item.creator_email }}{% if item.account_type == 'organization' %} · Organisation status: {{ item.organization_status }}{% endif %}</p><form class="review-actions" method="post" action="/admin/community-review/group/{{ item.id }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="approve" name="action" value="approve">Approve group</button><button class="reject" name="action" value="reject">Reject</button></form></article>{% else %}<div class="empty-review">No group requests are waiting for review.</div>{% endfor %}</div>
+      <h2 class="admin-section-title">Resource contribution offers</h2>
+      <p class="admin-note">Approval publishes an offer for discovery; it does not verify stock, safety, suitability or ongoing availability. Review details and location carefully.</p>
+      <div class="review-list">{% for item in pending_resources %}<article class="review-item"><div class="review-meta">{{ item.contribution_type|title }} · {{ item.location }} · {{ item.created_at }}</div><h3>{{ item.title }}</h3><p><strong>Quantity / availability:</strong> {{ item.quantity }}</p><p>{{ item.details }}</p><p><strong>Submitted by:</strong> {{ item.contributor_name }} · {{ item.contributor_email }}</p><form class="review-actions" method="post" action="/admin/community-review/resource/{{ item.id }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="approve" name="action" value="approve">Approve offer</button><button class="reject" name="action" value="reject">Reject</button></form></article>{% else %}<div class="empty-review">No resource offers are waiting for review.</div>{% endfor %}</div>
+      <section id="resource-coordination" class="admin-section">
+        <h2 class="admin-section-title">Resource allocation & coordination tracker</h2>
+        <p class="admin-note">Create internal coordination records from approved offers. A record does not reserve stock, verify quantity, contact a provider, confirm transport or mean that help has been delivered. Confirm details directly through appropriate official channels before relying on an offer.</p>
+        <div class="review-item">
+          <h3>Record a coordination plan</h3>
+          {% if allocatable_resources %}
+          <form class="admin-form" method="post" action="/admin/resource-allocations">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+            <label>Approved resource offer<select name="resource_id" required><option value="">Choose an approved offer</option>{% for item in allocatable_resources %}<option value="{{ item.id }}">{{ item.title }} · {{ item.contribution_type|title }} · {{ item.location }} · {{ item.quantity }}</option>{% endfor %}</select></label>
+            <label>Intended destination region<input name="destination_region" maxlength="100" required placeholder="City / district / broad area"></label>
+            <label>Coordination note<textarea name="allocation_note" maxlength="500" rows="3" required placeholder="Record the intended coordination step and any confirmation still needed. Do not include private contact details."></textarea></label>
+            <label>Progress status<select name="progress_status"><option value="planned">Planned</option><option value="in_progress">In progress</option><option value="completed">Marked completed</option><option value="cancelled">Cancelled</option></select></label>
+            <button class="admin-btn" type="submit">Save coordination record</button>
+          </form>
+          {% else %}<div class="empty-review">No approved resource offers are available to track yet.</div>{% endif %}
+        </div>
+        <h3 class="admin-section-title" style="font-size:18px">Existing coordination records</h3>
+        <div class="review-list">
+          {% for item in resource_allocations %}
+          <article class="review-item">
+            <div class="review-meta">{{ item.contribution_type|title }} · Updated {{ item.updated_at }} · {{ item.admin_username }}</div>
+            <h3>{{ item.resource_title }}</h3>
+            <p><strong>Offered location:</strong> {{ item.offered_location }} · <strong>Intended region:</strong> {{ item.destination_region }}</p>
+            <p>{{ item.allocation_note }}</p>
+            <form class="review-actions" method="post" action="/admin/resource-allocations/{{ item.id }}/status">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+              <label style="display:flex;gap:8px;align-items:center">Progress <select name="progress_status"><option value="planned" {% if item.progress_status=='planned' %}selected{% endif %}>Planned</option><option value="in_progress" {% if item.progress_status=='in_progress' %}selected{% endif %}>In progress</option><option value="completed" {% if item.progress_status=='completed' %}selected{% endif %}>Completed</option><option value="cancelled" {% if item.progress_status=='cancelled' %}selected{% endif %}>Cancelled</option></select></label>
+              <button class="approve" type="submit">Update status</button>
+            </form>
+          </article>
+          {% else %}<div class="empty-review">No coordination records have been created.</div>{% endfor %}
+        </div>
+      </section>
+      <h2 class="admin-section-title">Group membership requests</h2>
+      <div class="review-list">{% for item in pending_group_memberships %}<article class="review-item"><div class="review-meta">{{ item.joined_at }} · Group: {{ item.group_name }}</div><h3>{{ item.full_name }}</h3><p>{{ item.email }}</p><form class="review-actions" method="post" action="/admin/community-review/membership/{{ item.id }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="approve" name="action" value="approve">Approve membership</button><button class="reject" name="action" value="reject">Reject</button></form></article>{% else %}<div class="empty-review">No group membership requests are waiting for review.</div>{% endfor %}</div>
+      <h2 class="admin-section-title">Volunteer registration requests</h2>
+      <div class="review-list">{% for item in pending_volunteer_signups %}<article class="review-item"><div class="review-meta">{{ item.created_at }} · {{ item.opportunity_title }}</div><h3>{{ item.full_name }}</h3><p>{{ item.email }}</p><form class="review-actions" method="post" action="/admin/community-review/volunteer/{{ item.id }}"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="approve" name="action" value="approve">Approve registration</button><button class="reject" name="action" value="reject">Reject</button></form></article>{% else %}<div class="empty-review">No volunteer registrations are waiting for review.</div>{% endfor %}</div>
+      <section id="audit" class="admin-section">
+        <div class="admin-toolbar"><div><h2 class="admin-section-title" style="margin:0">Recent administrative audit history</h2><p class="admin-note">Account controls, content moderation and organisation verification decisions.</p></div><a class="report-link" href="{{ url_for('admin_reports_csv', type='audit') }}">Export full audit CSV</a></div>
+        <div class="admin-card" style="margin-top:12px;padding:18px">
+          {% for item in recent_admin_audit %}<div class="audit-row"><div class="audit-tag">{{ item.created_at }}</div><div><strong>{{ item.action|replace('_',' ')|title }} · {{ item.item_type|replace('_',' ')|title }}</strong><p>Record #{{ item.item_id }} · Admin: {{ item.admin_username }}{% if item.review_note %}<br>{{ item.review_note }}{% endif %}</p></div><span class="status-pill">{{ item.log_type|title }}</span></div>{% else %}<div class="empty-review compact">No administrative actions have been recorded yet.</div>{% endfor %}
+        </div>
+      </section>
+            <p class="admin-note" style="margin-top:28px">Moderation actions are recorded locally. Resource offers and group descriptions are user-submitted; approval is not a safety inspection or a guarantee of availability. LIFEGRID does not handle donations or payments.</p>
+      <p class="admin-note" style="margin-top:28px">Moderation actions are recorded locally. This prototype does not perform legal identity checks, provider phone verification or third-party audits. Before public deployment, use a hardened identity and moderation process.</p>
+    {% endif %}
+  </main>
+  <script src="{{ url_for('static', filename='js/admin.js') }}" defer></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071326">
+  <title>LIFEGRID — {{ page_title }}</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='lifegrid-mark.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/polish.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/refresh.css') }}?v=4.2.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/advanced.css') }}?v=4.2.0">
+  <script defer src="{{ url_for('static', filename='js/advanced.js') }}?v=4.2.0"></script>
+  <style>
+    body.legal-page{background:#f2f6f5;color:#173746;min-height:100vh}
+    .legal-wrap{width:min(900px,calc(100% - 36px));margin:42px auto 80px}
+    .legal-card{background:#fff;border:1px solid #dce7e5;border-radius:16px;padding:clamp(22px,4vw,42px);box-shadow:0 14px 36px rgba(17,54,61,.05)}
+    .legal-card h1{font:800 clamp(32px,5vw,48px) Manrope,Arial,sans-serif;letter-spacing:-.04em;margin:8px 0 12px}
+    .legal-card h2{font:800 19px Manrope,Arial,sans-serif;margin:28px 0 8px;color:#176d68}
+    .legal-card p,.legal-card li{font:14px/1.75 'DM Sans',Arial,sans-serif;color:#536b73}
+    .legal-card ul{padding-left:22px}
+    .legal-callout{border:1px solid #f0d7a3;background:#fff8e9;padding:14px 16px;border-radius:10px;color:#765b26;font-size:13px;line-height:1.6}
+    .legal-top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:20px}
+    .legal-brand{font-weight:900;letter-spacing:.12em;text-decoration:none;color:#193b49}.legal-brand span{color:#16998b}
+  </style>
+</head>
+<body class="legal-page">
+  <main class="legal-wrap">
+    <div class="legal-top"><a class="legal-brand" href="/">LIFE<span>GRID</span></a><a href="/">← Return to website</a></div>
+    <article class="legal-card">
+      <span class="section-kicker">LIFEGRID · PUBLIC INFORMATION</span>
+      <h1>{{ page_title }}</h1>
+      {% if page_kind == 'privacy' %}
+        <p><strong>Draft notice for the LIFEGRID operator to review before public launch.</strong> This page describes the current application behaviour; the operator must add its legal entity name, contact route, data retention schedule and any jurisdiction-specific disclosures before accepting public users.</p>
+        <div class="legal-callout">LIFEGRID is an information and community prototype, not an emergency service. Do not submit passwords, government identity numbers, private medical information, private home addresses or other sensitive information in public forms.</div>
+        <h2>Information LIFEGRID stores</h2>
+        <ul>
+          <li>Account profile details such as name, email address, account type, city, country and preferred language.</li>
+          <li>Password hashes, not readable passwords.</li>
+          <li>Service suggestions, community posts, group and volunteer activity, resource offers, coordination messages and moderation status.</li>
+          <li>Organisation verification request details based on public registry references and public organisation contact information.</li>
+          <li>Notification preferences, notification history and administrator audit records.</li>
+          <li>Security and operational logs created by the hosting platform. The application’s current rate-limit guard uses the request IP in short-lived process memory; it does not write those IPs into the LIFEGRID database.</li>
+        </ul>
+        <h2>Location information</h2>
+        <p>Nearby-service distance calculations use coordinates in the browser page memory. The current nearby search does not submit the visitor’s device coordinates to the LIFEGRID backend. Service providers may submit public coordinates for a public service location. Notification matching uses the city and country a signed-in person enters, not their device GPS coordinates.</p>
+        <h2>Cookies and sessions</h2>
+        <p>LIFEGRID uses a signed session cookie to keep a user or administrator signed in and to protect form submissions. The cookie is configured as HttpOnly and SameSite=Lax; production mode requires HTTPS and enables the Secure cookie flag. Session data is not intended for advertising or cross-site tracking.</p>
+        <h2>External information services</h2>
+        <p>The server may request public information from GDACS and Open-Meteo when users request disaster or weather information. When the optional local AI connection is enabled, prompts may be sent to the Ollama endpoint configured by the operator. In the default hosted configuration, the AI is set to the built-in rules guide. LIFEGRID does not include a paid cloud AI connection by default.</p>
+        <h2>Who can review information</h2>
+        <p>Administrators can review submitted content, organisation verification evidence, community participation records and reports to operate and moderate the platform. Private coordination messages are restricted to their authorised participants and eligible organisation coordinators in the application.</p>
+        <h2>Retention, security and requests</h2>
+        <p>The present release does not enforce a comprehensive user-data retention schedule. Records remain in the LIFEGRID database until an administrator removes them or the database is otherwise purged; backups may contain the same records. The present release does not provide self-service account deletion or an automated privacy-request workflow. Before public launch, the operator must publish a monitored privacy contact, define retention and deletion periods, and establish an access/correction/deletion request process.</p>
+        <h2>Children and sensitive information</h2>
+        <p>The service is not designed to collect sensitive personal information. The operator must determine the appropriate age policy and safeguards for each country before public launch. Do not use LIFEGRID messaging or community posts to exchange personal contact details or confidential information.</p>
+        <h2>Operator details</h2>
+        <p>Before deployment, replace this draft with the operator’s legal name, business or organisation address as legally required, privacy contact email, effective date, applicable jurisdiction and any relevant data-protection representative details.</p>
+      {% else %}
+        <p><strong>Draft terms for the LIFEGRID operator to review before public launch.</strong> Use of the live platform should be governed by final terms adapted to the operator’s legal identity and applicable laws.</p>
+        <div class="legal-callout">LIFEGRID is not an emergency-response provider, medical provider, government authority or guarantee of the availability, safety or quality of any listed service. In an emergency, contact the appropriate official local emergency service.</div>
+        <h2>Use the service responsibly</h2>
+        <ul>
+          <li>Provide accurate information and only submit details you are authorised to share.</li>
+          <li>Do not impersonate an organisation, claim a verification badge you have not received, or misrepresent a resource or service.</li>
+          <li>Do not post personal identity numbers, passwords, private contact details, private addresses or confidential medical information.</li>
+          <li>Do not use the platform to harass, threaten, defraud, discriminate against or endanger others.</li>
+          <li>Respect moderation decisions and the privacy of other participants.</li>
+        </ul>
+        <h2>Information quality and availability</h2>
+        <p>Live information depends on external data providers and may be delayed, incomplete or unavailable. Sample records are illustrative and must not be used to make real-world decisions. A moderator review or organisation badge is not government accreditation and does not guarantee service availability, safety or quality.</p>
+        <h2>Accounts and organisations</h2>
+        <p>You are responsible for protecting your sign-in credentials and for activity carried out through your account. Organisation accounts must provide accurate public registration details. LIFEGRID may suspend accounts or remove content that violates the final platform rules.</p>
+        <h2>Community participation</h2>
+        <p>Membership requests, volunteer sign-ups and resource offers may require moderation. Approval on LIFEGRID is not a background check, safety inspection, employment relationship, medical assessment or guarantee that an activity will occur. Do not make payments or disclose sensitive information through the prototype.</p>
+        <h2>Intellectual property and feedback</h2>
+        <p>Only submit material you own or have permission to share. The operator should add its own intellectual-property notice and licence terms before public launch.</p>
+        <h2>Changes and operator information</h2>
+        <p>The operator may update the service and these terms. Before public launch, add the operator’s legal identity, contact details, effective date, governing law, dispute process and any required consumer disclosures.</p>
+      {% endif %}
+      <p><a href="/">Return to LIFEGRID</a></p>
+    </article>
+  </main>
+</body>
+</html>

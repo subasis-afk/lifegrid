@@ -1,0 +1,573 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071326">
+  <meta name="description" content="LIFEGRID connects people with trusted public information, essential services and community support.">
+  <meta name="csrf-token" content="{{ csrf_token }}">
+  <title>LIFEGRID — One world. Connected.</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='lifegrid-mark.svg') }}">
+  <link rel="preload" href="{{ url_for('static', filename='fonts/manrope-latin-wght-normal.woff2') }}" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/polish.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/refresh.css') }}?v=4.2.0">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/advanced.css') }}?v=4.2.0">
+  <script defer src="{{ url_for('static', filename='js/advanced.js') }}?v=4.2.0"></script>
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/maplibre-gl/maplibre-gl.css') }}">
+  <link rel="modulepreload" href="{{ url_for('static', filename='vendor/maplibre-gl/maplibre-gl.mjs') }}">
+  <script type="module" src="{{ url_for('static', filename='js/maplibre-loader.js') }}"></script>
+</head>
+<body data-authenticated="{{ 'true' if current_account else 'false' }}">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <div class="demo-banner"><span class="pulse-dot"></span><strong>LIVE DATA FROM CONNECTED SOURCES</strong><span>Current source records appear when available. LIFEGRID does not invent alerts or service listings.</span><a href="#trust">How verification works</a></div>
+
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="LIFEGRID home">
+      <span class="brand-mark"><svg viewBox="0 0 40 40" role="img" aria-label=""><circle cx="20" cy="20" r="15"/><path d="M5 20h30M20 5c5 5.1 7 10.1 7 15s-2 9.9-7 15c-5-5.1-7-10.1-7-15s2-9.9 7-15Z"/><path d="M9 11.5c3.1 2.1 7 3.2 11 3.2s7.9-1.1 11-3.2M9 28.5c3.1-2.1 7-3.2 11-3.2s7.9 1.1 11 3.2"/></svg></span>
+      <span class="brand-name">LIFE<span>GRID</span><small>ONE WORLD. CONNECTED.</small></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+      <a class="nav-link active" href="#home" data-i18n="nav_overview">Overview</a>
+      <a class="nav-link" href="#world" data-i18n="nav_world">World situation</a>
+      <a class="nav-link" href="#help" data-i18n="nav_help">Find help</a>
+      <a class="nav-link" href="#pack" data-i18n="nav_pack">Safety pack</a>
+      <a class="nav-link" href="#assistant" data-i18n="nav_guide">Guide</a>
+      <a class="nav-link" href="#community" data-i18n="nav_community">Community</a>
+      <a class="nav-link" href="#response-desk" data-i18n="nav_response">Response desk</a>
+    </nav>
+    <div class="header-actions">
+      <label class="sr-only" for="uiLanguageSelect">Interface language</label>
+      <select id="uiLanguageSelect" class="ui-lang-select" aria-label="Choose interface language" title="Switch interface language">
+        <option value="en">EN</option>
+        <option value="hi">हिन्दी</option>
+        <option value="or">ଓଡ଼ିଆ</option>
+        <option value="bn">বাংলা</option>
+      </select>
+      <button class="button button-outline button-small field-mode-toggle" id="fieldModeToggle" type="button" aria-pressed="false" title="Low-bandwidth high-contrast field mode">Field mode</button>
+      <button class="icon-button" id="savedButton" aria-label="View saved services" title="Saved services"><svg viewBox="0 0 24 24"><path d="M6 4.75A1.75 1.75 0 0 1 7.75 3h8.5A1.75 1.75 0 0 1 18 4.75V21l-6-3.8L6 21V4.75Z"/></svg><span class="saved-count" id="savedCount">0</span></button>
+      {% if current_account %}<button class="icon-button notification-trigger" id="notificationsButton" aria-label="Open notifications" title="Notifications"><svg viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9ZM10 21h4"/></svg><span class="saved-count notification-count" id="notificationCount">0</span></button>{% endif %}
+      <a class="button button-outline button-small" href="#trust">Trust & safety</a>{% if current_account %}<a class="button button-small" href="/account">My account</a>{% else %}<a class="button button-small" href="/account">Sign in / Join</a>{% endif %}<a class="button button-small" href="/admin">Admin</a>
+    </div>
+  </header>
+
+  <div class="quick-actions" aria-label="Quick actions">
+    <div class="quick-actions__inner">
+      <span class="quick-actions__label">Start here</span>
+      <a href="#world"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.7 2.7 4 5.7 4 9s-1.3 6.3-4 9c-2.7-2.7-4-5.7-4-9s1.3-6.3 4-9Z"/></svg>Check my area</a>
+      <a href="#help"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Find nearest help</a>
+      <a href="#community"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3.2-6.4"/><path d="M9 12.5l2 2 4.5-4.5"/></svg>I am safe</a>
+      <a href="#pack"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v11H4zM9 8V5h6v3M4 12h16"/></svg>Safety pack</a>
+    </div>
+  </div>
+
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero section-wrap" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> <span data-i18n="hero_eyebrow">A SHARED RESOURCE FOR A CONNECTED WORLD</span></div>
+        <h1>When the world<br>changes, <span>stay connected.</span></h1>
+        <p class="hero-lead" data-i18n="hero_lead">Understand what's happening. Find essential services. Connect with people and organisations working to help.</p>
+        <form class="hero-search" id="globalSearchForm" role="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="globalSearch" type="search" placeholder="Search places, services or information..." data-i18n-placeholder="hero_search_ph" aria-label="Search places, services or information">
+          <kbd class="search-shortcut" title="Press / to search">/</kbd>
+          <button type="submit"><span class="btn-label" data-i18n="hero_explore">Explore</span> <span>↗</span></button>
+        </form>
+        <div class="hero-quicklinks"><span>Explore:</span><a href="#world" data-i18n="nav_world">World situation</a><i></i><a href="#help" data-i18n="nav_help">Nearby support</a><i></i><a href="#trust" data-i18n="nav_trust">Trusted information</a></div>
+        <div class="hero-quick-cities" id="heroQuickCities" aria-label="Quick city lookups">
+          <span>Quick locate:</span>
+          <button type="button" data-quick-city="Bhubaneswar" data-lat="20.2961" data-lng="85.8245">Bhubaneswar</button>
+          <button type="button" data-quick-city="New Delhi" data-lat="28.6139" data-lng="77.2090">New Delhi</button>
+          <button type="button" data-quick-city="Mumbai" data-lat="19.0760" data-lng="72.8777">Mumbai</button>
+          <button type="button" data-quick-city="Bengaluru" data-lat="12.9716" data-lng="77.5946">Bengaluru</button>
+          <button type="button" data-quick-city="Chennai" data-lat="13.0827" data-lng="80.2707">Chennai</button>
+          <button type="button" data-quick-city="Kolkata" data-lat="22.5726" data-lng="88.3639">Kolkata</button>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration of a connected world">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="globe-glow"></div>
+        <div class="globe"><div class="globe-grid"></div><div class="continent continent-a"></div><div class="continent continent-b"></div><div class="continent continent-c"></div><div class="globe-shine"></div></div>
+        <span class="orbit-node node-a"><b>+</b></span><span class="orbit-node node-b"><b>⌖</b></span><span class="orbit-node node-c"><b>↗</b></span>
+        <div class="visual-caption"><span class="caption-dot"></span><span>INFORMATION THAT CONNECTS US</span></div>
+      </div>
+      <div class="hero-bottom-line"><span>01 / A MORE CONNECTED WORLD</span><span>INFORMATION · RESOURCES · PEOPLE</span></div>
+    </section>
+
+    <section class="intro-strip">
+      <div class="section-wrap intro-grid">
+        <div class="intro-heading"><span class="section-kicker">THE IDEA</span><h2>One place to find<br><em>the next right step.</em></h2></div>
+        <p>LIFEGRID is designed to bring public information and practical support closer together. It connects trusted sources, local services and communities in one accessible experience.</p>
+        <div class="intro-note"><span class="mini-icon">✳</span><span>Built around clarity,<br>trust and human needs.</span></div>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block" id="world">
+      <div class="section-heading-row">
+        <div><span class="section-kicker" data-i18n="world_kicker">01 / WORLD SITUATION</span><h2 data-i18n="world_heading">See the bigger picture.</h2><p>Global disaster information from GDACS when its public feed is reachable.</p></div>
+        <div class="live-status"><span class="status-ring" id="worldStatusDot"></span><div><strong id="worldStatusTitle">CHECKING DATA SOURCE</strong><small id="worldStatusText">Connecting to GDACS…</small></div></div>
+      </div>
+      <div class="map-layout">
+        <div class="map-panel">
+          <div class="map-toolbar"><div class="map-toolbar-title"><span class="map-pin-icon">⌖</span><span>Global overview</span><span class="demo-pill" id="feedModeLabel">CONNECTING</span></div><div class="map-controls"><button class="map-control active" data-map-filter="all">All</button><button class="map-control" data-map-filter="Earthquake">Earthquake</button><button class="map-control" data-map-filter="Cyclone">Cyclone</button><button class="map-control" data-map-filter="Flood">Flood</button><button class="map-control" data-map-filter="Wildfire">Wildfire</button><button class="map-control" data-map-filter="Volcano">Volcano</button><button class="map-control" id="fitWorldEvents" type="button" title="Fit visible source events on the map">Fit events</button><button class="map-control refresh-feed" id="refreshFeed" type="button">↻ Refresh</button></div></div>
+          <div class="map-subbar" aria-label="Region jumps and map layers">
+            <div class="region-jumps" role="group" aria-label="Jump to region">
+              <button type="button" class="region-jump-btn" data-region-jump="global">Global</button>
+              <button type="button" class="region-jump-btn" data-region-jump="india">India &amp; S. Asia</button>
+              <button type="button" class="region-jump-btn" data-region-jump="asia_pacific">Asia-Pacific</button>
+              <button type="button" class="region-jump-btn" data-region-jump="europe">Europe</button>
+              <button type="button" class="region-jump-btn" data-region-jump="americas">Americas</button>
+              <button type="button" class="region-jump-btn" data-region-jump="africa">Africa</button>
+            </div>
+            <button type="button" class="nasa-layer-toggle" id="toggleNasaOnMap" aria-pressed="false" title="Show unrated NASA EONET natural-event markers on the world map">Show NASA EONET layer</button>
+          </div>
+          <div id="worldMap" role="group" aria-label="World map with selectable situation markers"></div>
+          <div class="map-legend"><span><i class="legend-dot dot-info"></i>GDACS situation markers (warning levels)</span><span class="map-legend-note">Global view · select any event popup to find nearby help around that area.</span></div>
+        </div>
+        <aside class="alerts-panel">
+          <div class="panel-topline"><div><span class="section-kicker" id="alertFeedKicker">GLOBAL FEED</span><h3>Situation updates</h3></div><span class="count-label" id="alertCount">Loading…</span></div>
+          <div class="emergency-intel" id="emergencyIntel" aria-label="Emergency intelligence summary">
+            <div><strong id="intelTotal">—</strong><span>EVENTS</span></div><div><strong id="intelHigh">—</strong><span>ORANGE / RED</span></div><div><strong id="intelRegions">—</strong><span>LOCATIONS</span></div>
+          </div>
+          <div class="alert-filter-tools">
+            <label class="sr-only" for="alertLocationFilter">Filter events by location</label><input id="alertLocationFilter" type="search" maxlength="100" placeholder="Filter by country, city or region…" autocomplete="off">
+            <label class="sr-only" for="alertSeverityFilter">Filter by warning level</label><select id="alertSeverityFilter"><option value="all">All warning levels</option><option value="red">Red</option><option value="orange">Orange</option><option value="yellow">Yellow</option><option value="green">Green</option><option value="other">Other / unclassified</option></select>
+          </div>
+          <section class="regional-brief" aria-labelledby="regionalBriefTitle">
+            <div class="regional-brief-heading"><div><span class="section-kicker">REGIONAL VIEW</span><h4 id="regionalBriefTitle">Situation brief</h4></div><span class="regional-brief-mark">◎</span></div>
+            <form id="regionalBriefForm" class="regional-brief-form"><label class="sr-only" for="regionalBriefQuery">Country, city or region for situation brief</label><input id="regionalBriefQuery" type="search" maxlength="100" placeholder="Enter a country, city or region…" required><button type="submit">Build brief</button></form>
+            <div id="regionalBriefResult" class="regional-brief-result" aria-live="polite">Enter a place to summarise matching GDACS records. This is a source-record summary, not a forecast or local risk rating.</div>
+          </section>
+          <div class="alert-list" id="alertList"><div class="loading-state">Connecting to the GDACS live feed…</div></div>
+          <div class="panel-footnote" id="alertFootnote"><span>ⓘ</span> Live feed availability is not guaranteed. Always open the original source and check local authority instructions.</div>
+        </aside>
+      </div>
+      <div class="weather-lookup">
+        <div><span class="section-kicker">LOCAL WEATHER LOOKUP</span><h3>Check conditions by city.</h3><p>Current model data from Open-Meteo. This is not an official severe-weather warning service.</p></div>
+        <form id="weatherForm" class="weather-search"><input id="weatherCity" type="search" maxlength="80" placeholder="Enter a city, e.g. Bhubaneswar" aria-label="City for weather lookup" required><button class="button button-dark" type="submit">Check weather <span>↗</span></button></form>
+        <div id="weatherResult" class="weather-result" aria-live="polite"><span>Enter a city to retrieve current conditions.</span></div>
+        <div id="airQualityResult" class="air-quality-result" aria-live="polite"><strong>Air quality model</strong><span>Run a city weather lookup to retrieve CAMS Global air-quality model data. These are not CPCB monitoring-station readings.</span></div>
+      </div>
+      <div class="global-data-grid">
+        <article class="data-integration-card">
+          <div class="data-card-kicker">GLOBAL · NASA EONET NATURAL-EVENT METADATA</div>
+          <h3>Additional natural events.</h3>
+          <p>NASA EONET provides a separate curated catalogue of open natural events. It is not an emergency alert service, does not assign GDACS warning levels and does not replace official local alerts.</p>
+          <div class="history-toolbar"><span class="integration-note">Separate source · no fictional records</span><button class="button button-dark" id="loadNasaEonetEvents" type="button">Refresh NASA events ↻</button></div>
+          <div id="nasaEonetResult" class="integration-results" aria-live="polite">Loading NASA natural-event metadata…</div>
+          <a href="https://eonet.gsfc.nasa.gov/" target="_blank" rel="noopener noreferrer" class="integration-source-link">Open NASA EONET ↗</a>
+        </article>
+        <article class="data-integration-card">
+          <div class="data-card-kicker">INDIA · OFFICIAL WEATHER WARNINGS</div>
+          <h3>IMD district warnings.</h3>
+          <p>IMD publishes district-wise warnings and station-wise nowcasts. Its API portal currently controls data access, so LIFEGRID needs provider-issued credentials before it can request these records. Until then, use the official interactive warning maps below.</p>
+          <form id="imdWarningForm" class="data-card-form"><input id="imdDistrict" type="search" maxlength="80" placeholder="District, e.g. Khordha" aria-label="Indian district name" required><input id="imdStation" type="search" maxlength="80" placeholder="Station/city, e.g. Bhubaneswar (optional)" aria-label="IMD station or city name"><button class="button button-dark" type="submit">Check IMD API ↗</button></form>
+          <div id="imdWarningsResult" class="integration-results" aria-live="polite">First register with the IMD API portal and ask IMD support for API access and the exact authentication-header format. Your credentials are configured on your computer, never in this browser form.</div>
+          <div class="provider-access-actions"><a href="https://api.imd.gov.in/public/register.php" target="_blank" rel="noopener noreferrer">Create IMD API account ↗</a><a href="https://api.imd.gov.in/public/contact.php" target="_blank" rel="noopener noreferrer">IMD API support ↗</a><a href="https://mausam.imd.gov.in/responsive/districtWiseWarningGIS.php" target="_blank" rel="noopener noreferrer">District warning map ↗</a><a href="https://mausam.imd.gov.in/responsive/stationWiseNowcastGIS.php" target="_blank" rel="noopener noreferrer">Station nowcast map ↗</a></div>
+          <a href="https://api.imd.gov.in/public/api_reference.html" target="_blank" rel="noopener noreferrer" class="integration-source-link">Read official IMD API reference ↗</a>
+        </article>
+        <article class="data-integration-card">
+          <div class="data-card-kicker">INDIA · NATIONAL DISASTER ALERTS</div>
+          <h3>NDMA SACHET CAP alerts.</h3>
+          <p>NDMA's public portal shows current alerts and offers State/UT RSS subscriptions. Direct CAP XML retrieval inside LIFEGRID requires an identifier issued for this installation.</p>
+          {% if sachet_feed_configured %}
+            <button class="button button-dark" id="loadSachetAlerts" type="button">Load authorised CAP alerts ↻</button>
+            <div id="sachetAlertsResult" class="integration-results" aria-live="polite">The authorised CAP feed is configured. Select “Load authorised CAP alerts” to check for current public alerts.</div>
+          {% else %}
+            <div id="sachetAlertsResult" class="provider-access-note" aria-live="polite">
+              <strong>Public alerts are available now; direct LIFEGRID ingestion needs setup.</strong>
+              <p>Open the NDMA portal to view current alerts. Choose the RSS subscriptions page for India-wide or State/UT feeds. The CAP XML guide explains the identifier and required ETag caching for automated agency access.</p>
+              <div class="provider-access-actions">
+                <a href="https://sachet.ndma.gov.in/" target="_blank" rel="noopener noreferrer">View current NDMA alerts ↗</a>
+                <a href="https://sachet.ndma.gov.in/CapFeed" target="_blank" rel="noopener noreferrer">Choose State/UT RSS feed ↗</a>
+                <a href="https://sachet.ndma.gov.in/docs/Integration_Guide_For_Agencies.pdf" target="_blank" rel="noopener noreferrer">CAP XML integration guide ↗</a>
+              </div>
+              <p class="integration-note">No alerts are copied into LIFEGRID until an authorised CAP feed identifier is configured. This does not prevent you from viewing the public NDMA portal.</p>
+            </div>
+          {% endif %}
+        </article>
+        <article class="data-integration-card">
+          <div class="data-card-kicker">GLOBAL · HUMANITARIAN REPORTS</div>
+          <h3>UN OCHA ReliefWeb.</h3>
+          <p>Browse current humanitarian updates directly on ReliefWeb. LIFEGRID can display reports automatically after a pre-approved appname is configured; the public website remains available without API credentials.</p>
+          <form id="reliefWebForm" class="data-card-form"><input id="reliefWebCountry" type="search" maxlength="80" placeholder="Country filter (optional)" aria-label="Filter humanitarian reports by country"><button class="button button-dark" type="submit">Find reports ↗</button></form>
+          <div id="reliefWebResult" class="integration-results" aria-live="polite">
+            <div class="provider-access-note"><strong>Public reports can be browsed now.</strong><p>Automated results inside LIFEGRID require a pre-approved ReliefWeb appname. The public website does not require LIFEGRID API credentials.</p><div class="provider-access-actions"><a href="https://reliefweb.int/updates" target="_blank" rel="noopener noreferrer">Browse public ReliefWeb updates ↗</a></div></div>
+          </div>
+        </article>
+        <article class="data-integration-card">
+          <div class="data-card-kicker">HISTORICAL · LOCAL OBSERVATIONS</div>
+          <h3>Disaster history collected by LIFEGRID.</h3>
+          <p>This archive begins when this installation first retrieves live GDACS event records. It is not a complete historical disaster database.</p>
+          <div class="history-toolbar"><label>Period <select id="disasterHistoryDays"><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last year</option></select></label><button class="button button-dark" id="refreshDisasterHistory" type="button">View history ↻</button></div>
+          <div id="disasterHistoryResult" class="integration-results" aria-live="polite">History will appear after LIFEGRID captures actual GDACS events.</div>
+        </article>
+      </div>
+    </section>
+
+    <section class="help-section" id="help">
+      <div class="section-wrap section-block">
+        <div class="section-heading-row help-heading">
+          <div><span class="section-kicker" data-i18n="help_kicker">02 / FIND HELP</span><h2 data-i18n="help_heading">Support starts with discovery.</h2><p>Search nearby mapped services or browse LIFEGRID listings reviewed by moderators.</p></div>
+          <div class="directory-note"><span>⌖</span><div><strong>Nearby services and reviewed listings</strong><small>OpenStreetMap data and LIFEGRID-reviewed entries</small></div></div>
+        </div>
+        <div class="directory-tools">
+          <label class="directory-search"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg><input id="serviceSearch" type="search" placeholder="Search by service, city or keyword" aria-label="Search service directory"><kbd>⌕</kbd></label>
+          <div class="filter-row">
+            <div class="filter-chips" id="serviceFilters" aria-label="Filter services"><button class="filter-chip selected" data-category="all" data-i18n="filter_all">All services</button><button class="filter-chip" data-category="health" data-i18n="filter_health">Health</button><button class="filter-chip" data-category="food" data-i18n="filter_food">Food</button><button class="filter-chip" data-category="shelter" data-i18n="filter_shelter">Shelter</button><button class="filter-chip" data-category="water" data-i18n="filter_water">Water</button><button class="filter-chip" data-category="support" data-i18n="filter_support">Community support</button></div>
+            <div class="filter-chips tag-filter-chips" id="serviceTagFilters" aria-label="Accessibility and hours filters">
+              <button type="button" class="filter-chip tag-chip" id="filterOpen247" aria-pressed="false" title="Show entries whose mapped opening hours specify 24/7">24×7 mapped</button>
+              <button type="button" class="filter-chip tag-chip" id="filterWheelchair" aria-pressed="false" title="Show entries tagged wheelchair accessible in OpenStreetMap">Wheelchair access</button>
+            </div>
+          </div>
+          <div class="nearby-tools" aria-label="Nearby service search">
+            <button class="button button-dark nearby-button" id="useMyLocation" type="button" data-i18n="use_my_location">⌖ Use my location</button>
+            <label class="radius-select">Search radius <select id="nearbyRadius" disabled><option value="5">5 km</option><option value="10">10 km</option><option value="25" selected>25 km</option><option value="50">50 km</option></select></label>
+            <button class="text-button" id="clearMyLocation" type="button" hidden>Clear location</button>
+            <span id="locationStatus" class="location-status" role="status" aria-live="polite">Location is off. Coordinates are used only after you choose nearby search.</span>
+            <div class="manual-location city-location">
+              <label>Find mapped services by city <input id="serviceCity" type="search" maxlength="80" placeholder="e.g. Bhubaneswar"></label>
+              <button class="text-button" id="searchServiceCity" type="button">Search city</button>
+              <select id="serviceCityMatches" aria-label="Choose a matching city" hidden></select>
+              <button class="text-button" id="useSelectedServiceCity" type="button" hidden>Use selected city</button>
+              <span class="city-search-note">City names are looked up by Open-Meteo, with OpenStreetMap as a fallback for states and regions; coordinates are sent directly to OpenStreetMap to find mapped services. LIFEGRID does not store them.</span>
+            </div>
+            <div class="manual-location"><label>Latitude <input id="manualLat" type="number" min="-90" max="90" step="any" placeholder="e.g. 20.2961"></label><label>Longitude <input id="manualLng" type="number" min="-180" max="180" step="any" placeholder="e.g. 85.8245"></label><button class="text-button" id="applyManualLocation" type="button">Use coordinates</button></div>
+          </div>
+          <div class="nearby-map-heading"><div><span class="section-kicker">LOCAL STREET MAP</span><h3>Explore nearby places.</h3><p>Choose a city, enable your location, or use “Set pin” on the map. Select “Show on map” on any result to zoom directly to it.</p></div><span id="nearbyMapSummary" class="nearby-map-summary">Choose a search area</span></div>
+          <div id="localHazardRadar" class="local-hazard-radar" hidden aria-live="polite"></div>
+          <section id="watchZonesPanel" class="watch-zones-panel" aria-label="Saved watch zones">
+            <div class="watch-zones-head">
+              <div><span class="section-kicker">PRIVACY-SAFE WATCH ZONES</span><strong>Compare saved home or family areas (~1 km rounded)</strong></div>
+              <button type="button" class="text-button" id="saveWatchZoneBtn">+ Save current area</button>
+            </div>
+            <div id="watchZonesList" class="watch-zones-list"><small class="watch-zones-empty">Choose a city or location, then save up to 3 watch zones in this browser to switch quickly.</small></div>
+          </section>
+          <section id="lifelineRadar" class="lifeline-radar" hidden aria-labelledby="lifelineRadarTitle">
+            <div class="lifeline-radar-head">
+              <div><span class="section-kicker">NEAREST CRITICAL LIFELINES</span><h4 id="lifelineRadarTitle">Closest mapped help from your centre</h4></div>
+              <div class="lifeline-radar-actions">
+                <button type="button" class="text-button" id="toggleSightlines" aria-pressed="true">Hide map sightlines</button>
+                <button type="button" class="text-button" id="copyAreaSummary">Copy ~1 km area brief</button>
+              </div>
+            </div>
+            <div id="lifelineCards" class="lifeline-cards"></div>
+            <small class="lifeline-note">Straight-line geodesic distances from your selected centre. OpenStreetMap community data is not independently verified; confirm opening status directly.</small>
+          </section>
+          <div id="nearbyMap" class="nearby-map-canvas" role="group" aria-label="Interactive street map of nearby mapped services"></div>
+          <section id="sosQuickCard" class="sos-quick-card" aria-labelledby="sosQuickTitle">
+            <div class="sos-quick-head">
+              <div><span class="section-kicker">EMERGENCY QUICK-CARD · MULTILINGUAL SOS</span><h4 id="sosQuickTitle">Verified emergency numbers &amp; essential phrases</h4></div>
+              <div class="sos-quick-selectors">
+                <label>Country / Region <select id="sosRegionSelect" aria-label="Choose country for emergency numbers"></select></label>
+                <label>Phrase language <select id="sosPhraseLang" aria-label="Choose phrase language"><option value="en">English</option><option value="hi">Hindi (हिन्दी)</option><option value="or">Odia (ଓଡ଼ିଆ)</option><option value="bn">Bengali (বাংলা)</option><option value="ta">Tamil (தமிழ்)</option><option value="te">Telugu (తెలుగు)</option><option value="es">Spanish (Español)</option><option value="fr">French (Français)</option><option value="ar">Arabic (العربية)</option></select></label>
+              </div>
+            </div>
+            <div id="sosNumbersRow" class="sos-numbers-row"></div>
+            <div id="sosPhrasesGrid" class="sos-phrases-grid"></div>
+          </section>
+        </div>
+        <div class="service-grid" id="serviceGrid"><div class="loading-state">No directory loaded yet. Choose “Use my location” to search nearby OpenStreetMap records.</div></div>
+        <div class="india-directory-panel" id="indiaOfficialDirectory">
+          <div class="official-directory-heading">
+            <div><span class="section-kicker">INDIA-WIDE OFFICIAL RESOURCE FINDER</span><h3>Find the right government service portal.</h3><p>LIFEGRID brings the official search portals together. Choose your State/UT and service type, then open the responsible government system. These portals are not all connected to one shared live database.</p></div>
+            <span class="official-directory-scope">36 States / UTs · 4 service categories</span>
+          </div>
+          <div class="india-directory-controls">
+            <label>State / Union Territory <select id="indiaDirectoryState"><option value="All India">All India</option></select></label>
+            <label>Service category <select id="indiaDirectoryCategory"><option value="all">All categories</option><option value="health">Healthcare</option><option value="food">Food distribution</option><option value="water">Water quality</option><option value="shelter">Shelter and disaster management</option></select></label>
+            <button class="text-button" id="refreshIndiaDirectory" type="button">Update sources ↻</button>
+          </div>
+          <div class="official-directory-meta" id="indiaDirectoryMeta" aria-live="polite">Loading official India-wide service portals…</div>
+          <div class="official-directory-grid india-directory-grid" id="indiaDirectoryGrid"><div class="loading-state">Loading government service portals…</div></div>
+          <section class="india-shelter-reference" id="indiaShelterReference">
+            <div class="india-shelter-heading"><div><span class="section-kicker">PROGRAMME REFERENCE · NOT LIVE AVAILABILITY</span><h4>Urban homeless shelter figures by State/UT.</h4><p>Counts displayed on the DAY-NULM Ministry report by shelter category. The page does not show the effective date of each row.</p></div></div>
+            <div class="india-shelter-note" id="indiaShelterNote">These figures are programme references only. They do not confirm that any shelter is currently open, staffed or has space.</div>
+            <div class="india-shelter-table-wrap"><table class="india-shelter-table"><thead><tr><th>State / UT</th><th>Men</th><th>Women</th><th>Family</th><th>General</th><th>Special</th></tr></thead><tbody id="indiaShelterRows"><tr><td colspan="6">Loading official report figures…</td></tr></tbody></table></div>
+            <small class="india-shelter-footnote">Source: DAY-NULM, Ministry of Housing and Urban Affairs. PIB reported the Shelter for Urban Homeless mission period ended on 30 Sep 2024. Missing State/UT rows are not interpreted as zero. Check the official State/UT authority for current shelter locations and operating status.</small>
+          </section>
+        </div>
+        <div class="official-directory-panel">
+          <div class="official-directory-heading">
+            <div><span class="section-kicker">ODISHA SOURCE-BACKED DIRECTORY PILOT</span><h3>Government-listed local facilities.</h3><p>Source-backed health-facility and shelter-infrastructure records from Khordha district. These are not confirmations that a facility is open or has capacity.</p></div>
+            <span class="official-directory-scope">Khordha district · Bhubaneswar region</span>
+          </div>
+          <div class="official-directory-controls">
+            <label>Search official records <input id="officialDirectorySearch" type="search" maxlength="100" placeholder="Search name, block, village or locality"></label>
+            <label>Record type <select id="officialDirectoryFilter"><option value="all">All official records</option><option value="health">Health facilities</option><option value="shelter_infrastructure">Shelter infrastructure</option></select></label>
+            <button class="text-button" id="refreshOfficialDirectory" type="button">Reload directory ↻</button>
+          </div>
+          <div class="official-directory-meta" id="officialDirectoryMeta" aria-live="polite">Loading official directory references…</div>
+          <div class="official-directory-grid" id="officialDirectoryGrid"><div class="loading-state">Loading government directory records…</div></div>
+          <div class="official-directory-sources" id="officialDirectorySources"></div>
+          <p class="official-directory-disclaimer">Important: Government listing does not confirm current operating hours, emergency readiness, bed/seat capacity, supplies, shelter access or availability. Shelter records below describe infrastructure entries, not an instruction that a shelter is currently open. Check the linked authority source and contact the provider before travelling. No coordinates are inferred or invented for these records.</p>
+        </div>
+        <div class="directory-disclaimer"><span>ⓘ</span><p>Nearby records come from OpenStreetMap community mapping and are not independently verified by LIFEGRID. LIFEGRID-submitted listings appear only after moderator review. Always contact the provider or check an official source before relying on a listing. Map data can be incomplete or outdated. © OpenStreetMap contributors.</p></div>
+        <details class="contribution-panel"><summary>Suggest an essential service for the directory</summary><form id="serviceSubmitForm" class="contribution-form">
+          <div class="form-grid"><label>Service name<input name="name" maxlength="100" required placeholder="Name of the service"></label><label>Category<select name="category" required><option value="health">Health</option><option value="food">Food support</option><option value="shelter">Shelter</option><option value="water">Water</option><option value="support">Community support</option></select></label><label>City or area<input name="city" maxlength="100" required placeholder="City, region, country"></label><label>Provider / organisation<input name="provider" maxlength="100" required placeholder="Organisation name"></label></div>
+          <label>Description<textarea name="description" maxlength="600" required rows="3" placeholder="Describe the service and who it supports."></textarea></label><label>Public source link (optional)<input name="source_url" type="url" maxlength="300" placeholder="https://... "></label><div class="form-grid"><label>Service latitude (optional)<input name="lat" type="number" min="-90" max="90" step="any" placeholder="e.g. 20.2961"></label><label>Service longitude (optional)<input name="lng" type="number" min="-180" max="180" step="any" placeholder="e.g. 85.8245"></label></div><p class="form-note">Coordinates must identify the public service location, not a private home. Leave both blank if unknown.</p><button class="button button-dark" type="submit">Submit for review <span>↗</span></button><p class="form-note">Submissions stay hidden until a moderator reviews the information. Do not enter private phone numbers or personal home addresses.</p><div class="form-feedback" id="serviceFormFeedback" aria-live="polite"></div>
+        </form></details>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block pack-section" id="pack" aria-labelledby="packTitle">
+      <div class="section-heading-row">
+        <div>
+          <span class="section-kicker" data-i18n="pack_kicker">SAFETY PACK</span>
+          <h2 id="packTitle" data-i18n="pack_heading">Your plan, ready when the network isn’t.</h2>
+          <p>Write a household emergency plan once. LIFEGRID combines it with the help and alerts near you into a single file that opens without internet and can be printed or saved as a PDF.</p>
+        </div>
+        <div class="pack-privacy" role="note"><strong>Private by design</strong><small>Your plan stays in this browser. LIFEGRID’s servers never receive it, and the saved file rounds your location to about 1 km.</small></div>
+      </div>
+      <div class="pack-layout">
+        <form id="packForm" class="pack-form" autocomplete="off" novalidate>
+          <fieldset>
+            <legend>Household</legend>
+            <div class="pack-row">
+              <label>Emergency numbers for<select id="packRegion" name="region"></select></label>
+              <label>People in your household<input id="packHousehold" name="household" type="number" min="1" max="30" inputmode="numeric" value="1"></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Where to meet</legend>
+            <label>Meeting point near home<input name="meeting" maxlength="140" placeholder="e.g. School playground at the end of our lane"></label>
+            <label>Backup meeting point away from your area<input name="meetingBackup" maxlength="140" placeholder="e.g. Aunt’s house in the next town"></label>
+          </fieldset>
+          <fieldset>
+            <legend>Who to contact</legend>
+            <div class="pack-row"><label>Contact 1 name<input name="contact0name" maxlength="60"></label><label>Phone<input name="contact0phone" type="tel" maxlength="24" inputmode="tel"></label></div>
+            <div class="pack-row"><label>Contact 2 name<input name="contact1name" maxlength="60"></label><label>Phone<input name="contact1phone" type="tel" maxlength="24" inputmode="tel"></label></div>
+          </fieldset>
+          <fieldset>
+            <legend>Notes only your household needs</legend>
+            <label>Medicines, access needs, pets, anything a helper should know<textarea name="notes" rows="3" maxlength="600"></textarea></label>
+            <p class="pack-hint">The downloaded file will contain these notes. Keep it private.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Readiness checklist</legend>
+            <div id="packChecklist" class="pack-checklist"></div>
+          </fieldset>
+        </form>
+        <div class="pack-output">
+          <div class="pack-meter" role="group" aria-label="Readiness">
+            <div class="pack-meter-top"><strong id="packReadinessLabel">Not started</strong><span id="packReadinessPercent">0%</span></div>
+            <div class="pack-meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-labelledby="packReadinessLabel" id="packMeter"><span id="packMeterFill"></span></div>
+          </div>
+          <div class="pack-actions">
+            <button type="button" class="button button-dark" id="packDownload">Download offline pack</button>
+            <button type="button" class="button button-outline-dark" id="packPrint">Print or save as PDF</button>
+            <button type="button" class="button button-outline-dark" id="packRefresh">Rebuild with latest data</button>
+          </div>
+          <p class="pack-status" id="packStatus" role="status" aria-live="polite"></p>
+          <iframe id="packPreview" class="pack-preview" title="Preview of your Safety Pack" sandbox="allow-same-origin allow-modals"></iframe>
+          <button type="button" class="text-action pack-clear" id="packClear">Erase my saved plan from this browser</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="assistant-section" id="assistant">
+      <div class="section-wrap assistant-layout">
+        <div class="assistant-copy"><span class="section-kicker">03 / GLOBAL INFORMATION GUIDE</span><h2>Make complex<br>information <em>clear.</em></h2><p>Ask in your preferred language. LIFEGRID can retrieve current GDACS events, city weather and relevant directory records before answering. When local Ollama is available, it explains those results in a conversational way and provides original source links.</p>
+          <div class="assistant-points"><div><span>01</span><p>Answers in your selected language, with localised fallback replies</p></div><div><span>02</span><p>Retrieved live data with links to original sources</p></div><div><span>03</span><p>Clear boundaries when information is uncertain</p></div></div>
+          <div class="assistant-warning"><span>ⓘ</span><p><strong>AI and safety:</strong> Local AI is optional and runs through Ollama on this computer. Current information is retrieved only when a relevant source is available. Built-in replies cover English, Hindi, Odia and Bengali. Answers can be wrong; check original sources. LIFEGRID is not an emergency service.</p></div>
+        </div>
+        <div class="chat-card">
+          <div class="chat-header"><div class="assistant-avatar"><svg viewBox="0 0 32 32"><path d="M16 3.5 19 12l8.5 3-8.5 3-3 8.5L13 18l-8.5-3 8.5-3 3-8.5Z"/><circle cx="16" cy="15" r="2.3"/></svg></div><div><strong>LIFEGRID Assistant</strong><small><i></i> <span id="assistantStatus">Checking local AI…</span></small></div><button class="chat-more" id="clearChat" title="Clear conversation" aria-label="Clear conversation">↻</button></div>
+          <div class="assistant-context-controls">
+            <label>Reply language
+              <select id="assistantLanguage" aria-label="Choose assistant reply language" data-profile-language="{{ current_account.preferred_language if current_account else '' }}">
+                {% for code, label in [('en','English'),('hi','Hindi'),('or','Odia'),('bn','Bengali'),('ta','Tamil'),('te','Telugu'),('es','Spanish'),('fr','French'),('ar','Arabic')] %}
+                  <option value="{{ code }}" {{ 'selected' if current_account and current_account.preferred_language == code else '' }}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </label>
+            <label>City for weather lookup
+              <input id="assistantCity" type="text" maxlength="80" placeholder="Optional · e.g. Barbil" value="{{ current_account.city if current_account and current_account.city else '' }}" autocomplete="address-level2">
+            </label>
+          </div>
+          <div class="assistant-language-note">Local AI can answer in the selected language when connected. The built-in fallback is translated into English, Hindi, Odia and Bengali.</div>
+          <div class="chat-messages" id="chatMessages" aria-live="polite"><div class="chat-date">WELCOME</div><div class="message assistant-message"><span class="message-avatar">✳</span><div class="message-bubble"><p>Hello. Ask about global alerts, weather, local services, community posts or how to evaluate information.</p><small>Live-source retrieval when available · original links are shown below answers</small></div></div></div>
+          <div class="suggested-prompts"><button data-prompt="Show the latest global disaster alerts">Latest global alerts</button><button data-prompt="What is the current weather?">Current weather</button><button data-prompt="What food, water or health services are listed?">Find assistance</button></div>
+          <form class="chat-input-row" id="chatForm"><input id="chatInput" type="text" maxlength="500" placeholder="Ask about alerts, weather, services or trust…" aria-label="Ask the LIFEGRID guide"><button type="submit" aria-label="Send message"><svg viewBox="0 0 24 24"><path d="m21 3-7.2 18-3.8-7.1L3 10.1 21 3Z"/><path d="M10 13.9 21 3"/></svg></button></form>
+          <div class="chat-privacy">Questions are processed by this website. Do not include private or sensitive information. Only a city name is used for weather lookup; your device location is not sent.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-wrap section-block community-section" id="community">
+      <div class="section-heading-row"><div><span class="section-kicker" data-i18n="community_kicker">04 / COMMUNITY CONNECT</span><h2 data-i18n="community_heading">Progress happens together.</h2><p>Share a community update or volunteer opportunity. New submissions are reviewed before publication.</p></div><a href="#trust" class="text-link">How organisations are verified <span>↗</span></a></div>
+      <section class="family-safe-panel" id="familySafePanel" aria-labelledby="familySafeTitle">
+        <div class="family-safe-head">
+          <div>
+            <span class="section-kicker" data-i18n="family_kicker">PRIVACY-SAFE REUNIFICATION</span>
+            <h3 id="familySafeTitle" data-i18n="family_heading">“I Am Safe” short-code check-in.</h3>
+            <p>Let family members check your approximate district and status without sharing phone numbers, exact addresses, or live GPS coordinates. Codes expire automatically after 72 hours.</p>
+          </div>
+        </div>
+        <div class="family-safe-grid">
+          <div class="family-safe-card">
+            <h4>Look up a family check-in code</h4>
+            <form id="safeCheckinLookupForm" class="data-card-form">
+              <input id="safeCheckinCodeInput" type="text" maxlength="12" placeholder="Enter code, e.g. LGS-A1B2C3" aria-label="Safety check-in lookup code" required>
+              <button class="button button-dark" type="submit">Check status ↗</button>
+            </form>
+            <div id="safeCheckinLookupResult" class="integration-results" aria-live="polite">Enter a 10-character <code>LGS-XXXXXX</code> code shared by a family member or friend.</div>
+          </div>
+          <div class="family-safe-card">
+            <h4>Create your 72-hour check-in code</h4>
+            {% if current_account %}
+              <form id="safeCheckinCreateForm" class="contribution-form">
+                <div class="form-grid">
+                  <label>Name or initials<input name="display_label" maxlength="50" required placeholder="e.g. R. Mohanty"></label>
+                  <label>Broad district / city<input name="approximate_area" maxlength="80" required placeholder="e.g. Khordha district"></label>
+                </div>
+                <label>Short status note<input name="status_note" maxlength="140" placeholder="e.g. Safe at community hall, phone battery low"></label>
+                <button type="submit" class="button button-dark">Generate private code</button>
+                <div class="form-feedback" id="safeCheckinCreateFeedback" aria-live="polite"></div>
+              </form>
+              <div id="mySafeCheckins" class="community-mini-list" aria-live="polite"></div>
+            {% else %}
+              <div class="community-signin-prompt"><strong>Sign in to create a check-in code</strong><p>Anyone with your code can view your 72-hour status; creating or deleting codes requires a free LIFEGRID account.</p><a class="button button-dark" href="/account">Sign in / Join ↗</a></div>
+            {% endif %}
+          </div>
+        </div>
+      </section>
+      <div class="community-grid" id="communityGrid"><div class="loading-state">No approved community updates yet.</div></div>
+      <div class="community-hub" id="communityHub">
+        <div class="community-hub-heading"><div><span class="section-kicker">COMMUNITY PARTICIPATION</span><h3>Find your people. Offer practical support.</h3><p>Join opportunities and groups, or offer useful resources. New groups and resource offers are reviewed before publication.</p></div></div>
+        <section class="response-desk-panel" id="response-desk" aria-labelledby="responseDeskTitle">
+          <div class="response-desk-heading"><div><span class="section-kicker">LIFEGRID RESPONSE DESK · MODERATOR REVIEW</span><h3 id="responseDeskTitle">Share an incident observation.</h3><p>Submit a non-immediate incident report for private review. Reports are not public and are not sent to emergency services.</p></div><span class="response-desk-symbol" aria-hidden="true">◎</span></div>
+          <div class="response-desk-warning"><strong>Not an emergency service.</strong> Do not use this form to request rescue, urgent medical care or immediate assistance. Contact local emergency services and follow official instructions for urgent situations. LIFEGRID does not dispatch responders.</div>
+          {% if current_account %}
+            <div class="response-desk-grid">
+              <form id="incidentReportForm" class="contribution-form response-report-form">
+                <div class="form-grid">
+                  <label>Incident category<select name="category" required><option value="flooding">Flooding / waterlogging</option><option value="fire">Fire / smoke observation</option><option value="severe_weather">Severe weather</option><option value="infrastructure">Road / infrastructure disruption</option><option value="health_support">Public health support need</option><option value="shelter_support">Shelter / essential support need</option><option value="other">Other observation</option></select></label>
+                  <label>Self-reported urgency<select name="urgency" required><option value="not_sure">Not sure</option><option value="routine">Routine information</option><option value="urgent">Urgent — self-reported</option></select></label>
+                </div>
+                <label>Short title<input name="title" maxlength="100" required placeholder="Briefly describe what was observed"></label>
+                <label>Approximate area<input name="approximate_area" maxlength="100" required placeholder="City, district or broad locality only"></label>
+                <label>Incident summary<textarea name="details" maxlength="800" rows="4" required placeholder="Share only information needed for review. Do not add names, phone numbers, emails, exact addresses, coordinates or identity details."></textarea></label>
+                <button type="submit" class="button button-dark">Submit private report <span>↗</span></button>
+                <p class="form-note">You must be signed in. Reports are visible to authorised LIFEGRID administrators and to your own account only. The urgency choice is self-reported, not an official risk rating.</p>
+                <div class="form-feedback" id="incidentReportFeedback" aria-live="polite"></div>
+              </form>
+              <div class="response-report-tracker"><div class="community-card-heading"><div><h4>Your report tracker</h4><p>Only reports submitted by this account are shown here.</p></div><button class="text-action" type="button" id="refreshIncidentReports">Refresh</button></div><div id="myIncidentReports" class="community-mini-list" aria-live="polite"><p class="community-empty">Loading your reports…</p></div></div>
+            </div>
+          {% else %}
+            <div class="community-signin-prompt"><strong>Sign in to submit or track a report</strong><p>Incident reports are private and linked to your LIFEGRID account.</p><a class="button button-dark" href="/account">Sign in / Create account ↗</a></div>
+          {% endif %}
+        </section>
+        <div class="community-feature-grid">
+          <section class="community-feature-card"><h4>Community groups</h4><p>Browse groups that have passed LIFEGRID moderation.</p><div id="communityGroups" class="community-mini-list"><div class="loading-state">Loading groups…</div></div></section>
+          <section class="community-feature-card"><h4>Available resource offers</h4><p>Offers are not guarantees of stock or availability. Confirm directly before relying on them.</p><div id="resourceContributionGrid" class="community-mini-list"><div class="loading-state">Loading resources…</div></div></section>
+        </div>
+        {% if current_account %}
+          <div class="community-action-grid">
+            <section class="community-feature-card"><h4>Your volunteer profile</h4><p>Your interests and availability are private. Do not add sensitive personal details.</p><form id="volunteerProfileForm" class="contribution-form"><label>Volunteer interests<input name="interests" maxlength="500" placeholder="e.g. translation, tutoring, logistics"></label><label>Availability<select name="availability"><option value="flexible">Flexible</option><option value="weekdays">Weekdays</option><option value="weekends">Weekends</option><option value="one_time">One-time opportunities</option></select></label><label class="inline-check"><input type="checkbox" name="remote_ok" value="yes"> Open to remote / online volunteering</label><button type="submit" class="button button-dark">Save private profile</button><div class="form-feedback" id="volunteerProfileFeedback" aria-live="polite"></div></form></section>
+            <section class="community-feature-card"><h4>Create a community group</h4><p>Groups remain private until a moderator approves them. Organisation-led groups require a verified organisation account.</p><form id="communityGroupForm" class="contribution-form"><label>Group name<input name="name" maxlength="100" required placeholder="e.g. Barbil Community Volunteers"></label><label>Location<input name="location" maxlength="100" required placeholder="City / region or Online"></label><label>Purpose and activities<textarea name="description" maxlength="650" required rows="3" placeholder="What does the group do?"></textarea></label><button type="submit" class="button button-dark">Submit group for review</button><div class="form-feedback" id="communityGroupFeedback" aria-live="polite"></div></form></section>
+            <section class="community-feature-card"><h4>Offer a resource</h4><p>Offers are reviewed before becoming visible. Do not post personal phone numbers or private addresses.</p><form id="resourceContributionForm" class="contribution-form"><label>Resource type<select name="contribution_type"><option value="food">Food</option><option value="water">Drinking water</option><option value="shelter">Shelter</option><option value="transport">Transport</option><option value="supplies">Essential supplies</option><option value="other">Other</option></select></label><label>Offer title<input name="title" maxlength="120" required placeholder="What can you provide?"></label><label>Quantity / availability<input name="quantity" maxlength="60" required placeholder="e.g. 20 meal packs · limited"></label><label>Location<input name="location" maxlength="100" required placeholder="City / area"></label><label>Details<textarea name="details" maxlength="700" rows="3" required placeholder="Describe any conditions or timing. Avoid private information."></textarea></label><button type="submit" class="button button-dark">Submit resource offer</button><div class="form-feedback" id="resourceContributionFeedback" aria-live="polite"></div></form></section>
+          </div>
+          <section class="community-feature-card community-activity-card"><div class="community-card-heading"><div><h4>Your participation</h4><p>Track your join requests, sign-ups, resource offers and recent actions.</p></div><button type="button" class="text-action" id="refreshCommunityActivity">Refresh</button></div><div class="community-participation-grid"><div><strong>My group requests</strong><div id="myCreatedGroups" class="community-mini-list">Loading…</div></div><div><strong>Group memberships</strong><div id="myCommunityGroups" class="community-mini-list">Loading…</div></div><div><strong>Volunteer sign-ups</strong><div id="myVolunteerSignups" class="community-mini-list">Loading…</div></div><div><strong>Resource offers</strong><div id="myResourceContributions" class="community-mini-list">Loading…</div></div><div><strong>Recent activity</strong><div id="myCommunityActivity" class="community-mini-list">Loading…</div></div></div></section>
+          <section class="community-feature-card community-messaging-card"><div class="community-card-heading"><div><h4>Private coordination messages</h4><p>Messaging is available only after approval and only with a verified organisation coordinator. Do not share phone numbers, email addresses, external links, passwords, ID numbers or private addresses. Use official emergency channels for urgent help.</p></div><button type="button" class="text-action" id="refreshCommunityMessages">Refresh inbox</button></div><div id="communityMessageThreads" class="community-mini-list"><div class="community-empty">Loading private inbox…</div></div><div id="communityMessageView" class="community-message-view" hidden><div class="community-message-heading"><div><strong id="communityMessagePeer">Conversation</strong><small id="communityMessageContext"></small></div><button type="button" class="community-text-button" id="closeCommunityMessage">Close</button></div><div id="communityMessageList" class="community-message-list" aria-live="polite"></div><form id="communityMessageForm" class="contribution-form"><label>Message<textarea name="body" maxlength="1500" rows="3" required placeholder="Write a short coordination message. Do not include personal contact details or links…"></textarea></label><button class="button button-dark" type="submit">Send private message</button><div class="form-feedback" id="communityMessageFeedback" aria-live="polite"></div></form></div></section>
+        {% else %}
+          <div class="community-signin-prompt"><strong>Sign in to participate</strong><p>Create a free LIFEGRID account to save volunteer interests, request group membership, join opportunities and track resource offers.</p><a class="button button-dark" href="/account">Sign in / Create account ↗</a></div>
+        {% endif %}
+      </div>
+      <details class="contribution-panel community-submit-panel"><summary>Share a community update or volunteer opportunity</summary><form id="communitySubmitForm" class="contribution-form">
+        <div class="form-grid"><label>Post type<select name="type" required><option>Volunteer opportunity</option><option>Community update</option></select></label><label>Post title<input name="title" maxlength="120" required placeholder="A clear, helpful title"></label><label>Location<input name="location" maxlength="100" required placeholder="City / region or Online"></label></div>
+        <label>Description<textarea name="description" maxlength="700" rows="3" required placeholder="Explain the opportunity or update. Do not include private personal data."></textarea></label><button class="button button-dark" type="submit">Submit for moderation <span>↗</span></button><p class="form-note">Creating volunteer opportunities requires sign-in. Organisation accounts must be LIFEGRID-verified to publish under an organisation identity. Posts remain hidden until approved.</p><div class="form-feedback" id="communityFormFeedback" aria-live="polite"></div>
+      </form></details>
+    </section>
+
+    <section class="trust-section" id="trust">
+      <div class="section-wrap section-block">
+        <div class="trust-intro"><div><span class="section-kicker" data-i18n="trust_kicker">05 / TRUST CENTRE</span><h2>Trust is part of<br><em>the infrastructure.</em></h2></div><p>Information is only useful when people can understand where it came from, how recent it is and whether it has been checked.</p></div>
+        <div class="trust-grid">
+          <article class="trust-card"><div class="trust-icon icon-source">↗</div><span>01 / SOURCE</span><h3>Show where it came from.</h3><p>Every alert and directory listing should include its original source, publisher and a direct link where available.</p></article>
+          <article class="trust-card"><div class="trust-icon icon-check">✓</div><span>02 / STATUS</span><h3>Make verification visible.</h3><p>Clearly separate authoritative alerts, moderator-reviewed directory records and unreviewed community reports.</p></article>
+          <article class="trust-card"><div class="trust-icon icon-clock">◷</div><span>03 / FRESHNESS</span><h3>Show when it was checked.</h3><p>Display publication, last-confirmed and review-by times. Expire or flag stale information.</p></article>
+          <article class="trust-card"><div class="trust-icon icon-shield">◇</div><span>04 / PRIVACY</span><h3>Protect the people using it.</h3><p>Collect the minimum personal data needed, explain its use and never expose precise locations by default.</p></article>
+        </div>
+        <div class="fact-check-panel" id="factCheckPanel" aria-labelledby="factCheckTitle">
+          <div class="fact-check-heading">
+            <div><span class="section-kicker" data-i18n="rumour_kicker">VERIFY BEFORE YOU FORWARD</span><h3 id="factCheckTitle" data-i18n="rumour_heading">Fact-checks &amp; claim clarifications.</h3><p>Moderator-checked clarifications linking directly to official bulletins. Unchecked submissions never appear until verified.</p></div>
+            <button type="button" class="button button-dark source-status-refresh" id="refreshFactChecks">Refresh checks ↻</button>
+          </div>
+          <div id="factCheckList" class="fact-check-grid" aria-live="polite"><div class="source-status-loading">Loading verified clarifications…</div></div>
+          {% if current_account %}
+            <details class="contribution-panel fact-check-submit">
+              <summary>Submit a viral claim or rumour for moderator verification</summary>
+              <form id="factCheckForm" class="contribution-form">
+                <label>Claim or rumour to verify<textarea name="claim_text" maxlength="300" rows="2" required placeholder="Summarise the claim without copying private contact info or unverified links."></textarea></label>
+                <div class="form-grid">
+                  <label>City / state / region<input name="region" maxlength="80" placeholder="e.g. Puri, Odisha"></label>
+                  <label>Where seen (optional)<input name="source_label" maxlength="120" placeholder="e.g. Local chat forward"></label>
+                </div>
+                <button type="submit" class="button button-dark">Send for verification ↗</button>
+                <div class="form-feedback" id="factCheckFeedback" aria-live="polite"></div>
+              </form>
+            </details>
+          {% else %}
+            <p class="form-note" style="margin-top:12px"><a href="/account" style="text-decoration:underline;font-weight:700">Sign in</a> to submit a suspicious claim for moderator fact-checking.</p>
+          {% endif %}
+        </div>
+        <div class="source-status-panel" aria-labelledby="sourceStatusTitle">
+          <div class="source-status-heading">
+            <div><span class="section-kicker">LIVE SOURCE STATUS</span><h3 id="sourceStatusTitle">Know what is connected.</h3><p>Statuses reflect the latest real request made by this website or your browser. “Not checked” does not mean a provider is offline.</p></div>
+            <button class="button button-dark source-status-refresh" type="button" id="refreshSourceStatus">Refresh status ↻</button>
+          </div>
+          <div class="source-status-grid" id="sourceStatusGrid" aria-live="polite">
+            <div class="source-status-loading">Loading source status…</div>
+          </div>
+          <p class="source-status-updated" id="sourceStatusUpdated">Checking LIFEGRID database status…</p>
+        </div>
+        <div class="source-band"><div><span class="section-kicker">CONNECTED INFORMATION SOURCES</span><strong>External data is retrieved when available.</strong></div><div class="source-tags"><span>GDACS live feed</span><span>IMD warnings</span><span>NDMA SACHET CAP (identifier required)</span><span>Open-Meteo weather and CAMS air quality</span><span>ReliefWeb (approved appname required)</span><span>Natural Earth vector map</span></div></div>
+      </div>
+    </section>
+
+    <section class="closing-cta"><div class="section-wrap cta-inner"><div><span class="section-kicker">THE NEXT STEP</span><h2>Build a world that's<br><em>better connected.</em></h2><p>LIFEGRID begins with a simple principle: trusted information should lead to practical help.</p></div><a href="#home" class="button button-light">Back to overview <span>↑</span></a><div class="cta-orbit"></div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="section-wrap footer-main"><a class="brand footer-brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="15"/><path d="M5 20h30M20 5c5 5.1 7 10.1 7 15s-2 9.9-7 15c-5-5.1-7-10.1-7-15s2-9.9 7-15Z"/><path d="M9 11.5c3.1 2.1 7 3.2 11 3.2s7.9-1.1 11-3.2M9 28.5c3.1-2.1 7-3.2 11-3.2s7.9 1.1 11 3.2"/></svg></span><span class="brand-name">LIFE<span>GRID</span><small>ONE WORLD. CONNECTED.</small></span></a><p>A global information and assistance network — designed around people.</p><div class="footer-links"><a href="#world">World situation</a><a href="#help">Find help</a><a href="#assistant">Assistant</a><a href="#trust">Trust centre</a><a href="/privacy">Privacy notice</a><a href="/terms">Terms of use</a><a href="/admin">Admin review</a></div></div><div class="section-wrap footer-bottom"><span>© 2026 LIFEGRID</span><span>CHECK SOURCE STATUS · NOT AN EMERGENCY SERVICE</span><a href="#home">Back to top ↑</a></div></footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop" id="savedModal" aria-hidden="true"><section class="saved-modal" role="dialog" aria-modal="true" aria-labelledby="savedModalTitle"><div class="modal-heading"><div><span class="section-kicker">YOUR SHORTLIST</span><h2 id="savedModalTitle">Saved services</h2></div><button class="modal-close" id="closeSaved" aria-label="Close saved services">×</button></div><div id="savedItems" class="saved-items"></div><p class="modal-note">Saved items stay in this browser only. Saved listings are stored in this browser. Check each provider directly before relying on a service.</p></section></div>
+  {% if current_account %}
+  <div class="modal-backdrop" id="notificationsModal" aria-hidden="true">
+    <section class="saved-modal notification-modal" role="dialog" aria-modal="true" aria-labelledby="notificationsTitle">
+      <div class="modal-heading"><div><span class="section-kicker">PERSONAL ALERT CENTRE</span><h2 id="notificationsTitle">Notifications</h2><p class="notification-intro">Live GDACS event notices and Open-Meteo condition notices, saved to your account.</p></div><button class="modal-close" id="closeNotifications" aria-label="Close notifications">×</button></div>
+      <div class="notification-actions"><button class="button button-dark" id="checkNotificationsNow" type="button">↻ Check now</button><button class="text-button" id="markAllNotificationsRead" type="button">Mark all as read</button><span id="notificationStatus" role="status" aria-live="polite">Loading your preferences…</span></div>
+      <details class="notification-settings" open>
+        <summary>Notification preferences</summary><p class="notification-opt-in-note">Notifications start only after you enable at least one category and save your preferences. Area matching compares your saved city/country text with GDACS event details; it is not a distance-radius alert.</p>
+        <div class="notification-settings-grid">
+          <label class="notification-check"><input id="prefDisasters" type="checkbox"> <span><strong>Disaster notifications</strong><small>GDACS live events matching your saved area.</small></span></label>
+          <label class="notification-check"><input id="prefWeather" type="checkbox"> <span><strong>Weather condition notices</strong><small>Current model conditions crossing your thresholds.</small></span></label>
+          <label class="notification-check"><input id="prefGlobal" type="checkbox"> <span><strong>Include global disaster events</strong><small>Receive matching-severity events even outside your saved area.</small></span></label>
+          <label>Minimum GDACS alert level<select id="prefSeverity"><option>Green</option><option>Yellow</option><option selected>Orange</option><option>Red</option></select></label>
+          <label>Saved city or town<input id="prefCity" type="text" maxlength="80" autocomplete="address-level2" placeholder="e.g. Barbil"></label>
+          <label>Country or region<input id="prefCountry" type="text" maxlength="80" autocomplete="country-name" placeholder="e.g. India"></label>
+          <label>Rain notice threshold (mm)<input id="prefRain" type="number" min="0" max="100" step="0.5" value="10"></label>
+          <label>Wind notice threshold (km/h)<input id="prefWind" type="number" min="0" max="250" step="1" value="50"></label>
+        </div>
+        <div class="notification-settings-footer"><button class="button button-dark" id="saveNotificationPreferences" type="button">Save preferences</button><p>Weather thresholds are convenience notices, not official warnings. Your notification area uses the city/country you enter here; browser GPS coordinates are not uploaded.</p></div>
+      </details>
+      <div class="browser-notification-row"><div><strong>Desktop browser notifications</strong><small>Shown only while LIFEGRID is open and checking for new notices. No background push when the site is closed.</small></div><button class="button button-outline button-small" id="enableBrowserNotifications" type="button">Enable in this browser</button></div>
+      <div class="notification-history-heading"><div><span class="section-kicker">ACCOUNT HISTORY</span><h3>Recent notifications</h3></div><span id="notificationUnreadLabel" class="count-label">0 unread</span></div>
+      <div class="notification-history" id="notificationHistory"><div class="loading-state">Loading notifications…</div></div>
+      <p class="modal-note">Only live source records create notifications. If a feed is unavailable, LIFEGRID will say so and will not convert sample alerts into notifications. LIFEGRID is not an emergency service.</p>
+    </section>
+  </div>
+  {% endif %}
+
+  <script src="{{ url_for('static', filename='js/map-geo.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/world-map.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/help-pack.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/i18n.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
