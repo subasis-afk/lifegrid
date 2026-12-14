@@ -1,0 +1,7 @@
+{$LIFEGRID_DOMAIN} {
+    encode zstd gzip
+
+    # Caddy automatically provisions and renews HTTPS certificates for a
+    # public DNS hostname when ports 80 and 443 reach this container.
+    reverse_proxy lifegrid:5000
+}

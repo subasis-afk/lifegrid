@@ -1,0 +1,2 @@
+LIFEGRID 4.2.0
+Release: administrator resource allocation and coordination tracking. Build: 2026-12-12

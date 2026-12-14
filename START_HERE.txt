@@ -1,0 +1,99 @@
+LIFEGRID 4.2.0 — START HERE
+===========================
+
+IMPORTANT
+Use run_lifegrid.bat to start the full Flask website. The preview file is not the live application and does not provide the database, AI, live feeds or official directory finder.
+
+STEP 1 — EXTRACT THE ZIP
+1. Download the LIFEGRID ZIP file.
+2. Right-click it and choose Extract All.
+3. Open the extracted lifegrid folder.
+
+STEP 2 — CHECK PYTHON
+1. Press Windows + R, type cmd, and press Enter.
+2. Type: python --version
+3. LIFEGRID requires Python 3.10 or newer.
+
+STEP 3 — START THE FULL WEBSITE
+1. Double-click run_lifegrid.bat.
+2. The first start needs internet so Python packages can be installed.
+3. Open the exact local website address printed in the black window.
+4. Keep the black window open while using LIFEGRID.
+5. If an older LIFEGRID server is already running, the launcher may use a different port. Always use the address printed by the current launcher.
+
+STEP 4 — USE THE GLOBAL MAP
+1. The World Situation map groups close event markers into numbered clusters. Click a cluster to inspect its events.
+2. Use Fit events to bring all visible GDACS records into view. Use Locate on map on an event card to focus a single record.
+3. If street-map tiles fail, the interactive simplified world map remains available with zoom, pan, event popups and cluster controls. It is not a street map.
+
+STEP 5 — FIND NEARBY MAPPED PLACES
+1. Go to Find Help.
+2. Enter a city such as Bhubaneswar under “Find mapped services by city”.
+3. Click Search city, choose the correct result, then click Use selected city.
+4. Choose a search radius and review the nearby result cards.
+5. Mapped services come from OpenStreetMap community data and may be incomplete or outdated. LIFEGRID does not independently verify every mapped place.
+6. Distances are straight-line estimates, not driving distances. Use the optional directions link for navigation.
+
+STEP 6 — INDIA-WIDE OFFICIAL RESOURCE FINDER
+1. In Find Help, scroll to “Find the right government service portal”.
+2. Select your State/UT.
+3. Select Healthcare, Food distribution, Water quality or Shelter and disaster management.
+4. Read the “How to use” and caveat text on the card.
+5. Click “Open official portal” to continue on the responsible government website.
+
+WHAT THE OFFICIAL PORTALS COVER
+- Healthcare: ABDM Health Facility Registry public facility search.
+- Food distribution: NFSA and e-PDS state/UT ration-distribution portals. These are not general food-bank listings.
+- Water quality: Jal Jeevan Mission WQMIS water-testing laboratory locator. This is not a drinking-water distribution map.
+- Shelter: DAY-NULM category counts are programme statistics, not a current shelter locator. The DAY-NULM mission period ended 30 Sep 2024. For current local shelter instructions, check the relevant State/UT disaster-management authority.
+
+ODISHA DIRECTORY PILOT
+The Khordha/Bhubaneswar section contains individually transcribed source entries from Odisha government pages. Entries have no inferred coordinates and do not confirm current opening, staffing, bed capacity or shelter availability.
+
+PRIVACY AND SAFETY
+- Browser GPS is requested only after you press Use my location. LIFEGRID does not store your current GPS coordinates.
+- Do not rely on LIFEGRID as an emergency-response service. Follow the latest instructions from local authorities.
+- Verify a facility directly before travelling. Official listing does not guarantee it is open or has capacity.
+
+ACCOUNT DATA
+When upgrading an existing local installation, copy your previous instance folder into the new lifegrid folder before starting, so you retain accounts and submissions. Stop the old LIFEGRID server first.
+
+SOURCE REFERENCES
+Read DATA_SOURCES.md for official portal links, publication dates and limitations. Read DEPLOYMENT.md only when preparing a public server.
+
+
+STEP — OPTIONAL PROVIDER ACCESS
+
+ReliefWeb: without an approved appname, LIFEGRID opens the public ReliefWeb updates website instead of showing a dead-end error. Automated reports require a provider-approved appname. See DATA_SOURCES.md.
+
+IMD: the API card includes links to the IMD registration portal, support page, API reference, and official warning maps. API calls stay disabled until IMD grants access and supplies the exact authentication header details. Add those exact details to the server-side .env file as described in DATA_SOURCES.md. Never paste passwords or API tokens into the browser.
+
+3.7.0: Map viewport now recalculates when the map container becomes visible or changes size.
+
+3.8.0: Recent GDACS and NASA EONET snapshots can be shown for up to 24 hours after a refresh failure, always labelled NOT LIVE. Older snapshots are never used.
+
+4.0.0: The World Situation panel adds an event summary, a location-text filter and warning-level filtering. Location matching searches the source event text; it is not a radius-based proximity alert.
+
+4.0.0: Adds a regional situation brief based only on currently loaded GDACS records. It summarises matching records and warning-level labels; it is not a forecast, proximity alert or independent risk assessment.
+
+
+4.2.0: Adds administrator resource allocation and coordination tracking. 4.1.0 added a private incident information report workflow with account-only status tracking and a protected administrator review queue. Reports are not public and LIFEGRID is not an emergency dispatch service. The form asks for a city, district or broad locality only; do not submit exact addresses, coordinates or personal contact details.
+
+
+USING THE 4.1.0 RESPONSE DESK
+1. Sign in or create a LIFEGRID account.
+2. Open Community → Response desk. Submit only non-immediate observations and use a city, district or broad locality.
+3. Save the report reference code and use Your report tracker to see moderator status updates.
+4. Administrators open Admin → Incident reports to review records and add status notes.
+
+This is a private information-review workflow only. Reports are not shared publicly, are not sent to emergency services and do not mean a response team has been deployed. For immediate danger, contact the relevant local emergency service. Do not submit exact addresses, coordinates, phone numbers, email addresses, identity details or links.
+
+
+STAGE 6 — RESOURCE COORDINATION TRACKER (FULL SERVER ONLY)
+1. Sign in to /admin with an administrator account.
+2. Review and approve a resource contribution offer in the moderation queues.
+3. Open Resource coordination, choose the approved offer, enter a broad destination region and a coordination note, then save.
+4. Update progress as Planned, In progress, Completed or Cancelled.
+5. Review changes in the administrator audit history.
+
+These are internal tracking records only. They do not reserve stock, verify quantity, contact providers, dispatch responders or confirm delivery. Confirm offers directly and follow official emergency channels.
