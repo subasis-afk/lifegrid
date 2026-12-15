@@ -1700,10 +1700,18 @@
     setSourceStatus('open_meteo_weather', { state: 'checking', detail: `Retrieving current model data for ${city}.` });
     try {
       const data = await fetchJson(`/api/weather?city=${encodeURIComponent(city)}`);
+      const weatherIsStale = data.stale === true;
       setSourceStatus('open_meteo_geocoding', { state: 'available', detail: `Open-Meteo resolved ${data.place}.` });
-      setSourceStatus('open_meteo_weather', { state: 'available', detail: `Current model conditions retrieved for ${data.place}.` });
+      setSourceStatus('open_meteo_weather', {
+        state: weatherIsStale ? 'degraded' : 'available',
+        detail: weatherIsStale ? (data.cache_note || 'Showing a recent saved weather observation; this is not live.') : `Current model conditions retrieved for ${data.place}.`
+      });
+      const freshnessNotice = weatherIsStale
+        ? `<div class="weather-source"><strong>Saved observation — NOT LIVE.</strong> ${escapeHtml(data.cache_note || 'The provider is temporarily rate-limiting refresh requests.')}</div>`
+        : '';
       result.innerHTML = `<div class="weather-current"><div><span class="weather-place">${escapeHtml(data.place)}</span><strong>${escapeHtml(data.temperature)}°C</strong><span>${escapeHtml(data.description)}</span></div>
         <div class="weather-metrics"><span>Feels like <b>${escapeHtml(data.feels_like)}°C</b></span><span>Humidity <b>${escapeHtml(data.humidity)}%</b></span><span>Wind <b>${escapeHtml(data.wind_speed)} km/h</b></span><span>Precipitation <b>${escapeHtml(data.precipitation)} mm</b></span></div></div>
+        ${freshnessNotice}
         <div class="weather-source">Updated ${escapeHtml(data.updated_at)} · Source: <a href="${escapeHtml(data.source_url)}" target="_blank" rel="noopener noreferrer">Open-Meteo ↗</a>. Model data is not an official warning.</div>`;
       if (Number.isFinite(Number(data.latitude)) && Number.isFinite(Number(data.longitude))) {
         await lookupAirQuality(data.latitude, data.longitude, data.place);
